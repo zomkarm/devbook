@@ -1,0 +1,416 @@
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    /* fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+ 
+    /* border radius */
+    --border-radius-sm:  4px;
+    --border-radius-md:  8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+ 
+    /* backgrounds */
+    --color-background-primary:   #ffffff;
+    --color-background-secondary: #f5f5f4;
+    --color-background-tertiary:  #f0efed;
+    --color-background-info:      #eff6ff;
+    --color-background-success:   #f0fdf4;
+    --color-background-warning:   #fffbeb;
+    --color-background-danger:    #fef2f2;
+ 
+    /* text */
+    --color-text-primary:   #111110;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary:  #9ca3af;
+    --color-text-info:      #1d4ed8;
+    --color-text-success:   #15803d;
+    --color-text-warning:   #b45309;
+    --color-text-danger:    #b91c1c;
+ 
+    /* borders */
+    --color-border-tertiary: rgba(0, 0, 0, 0.10);
+    --color-border-secondary: rgba(0, 0, 0, 0.20);
+    --color-border-primary:   rgba(0, 0, 0, 0.30);
+    --color-border-info:      #93c5fd;
+    --color-border-success:   #86efac;
+    --color-border-warning:   #fcd34d;
+    --color-border-danger:    #fca5a5;
+  }
+ 
+  /* optional dark mode — remove if you only want light */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary:   #1c1c1b;
+      --color-background-secondary: #242423;
+      --color-background-tertiary:  #2a2a29;
+      --color-background-info:      #1e3a5f;
+      --color-background-success:   #14351f;
+      --color-background-warning:   #3d2e08;
+      --color-background-danger:    #3d1212;
+ 
+      --color-text-primary:   #f5f5f4;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary:  #6b7280;
+      --color-text-info:      #93c5fd;
+      --color-text-success:   #86efac;
+      --color-text-warning:   #fcd34d;
+      --color-text-danger:    #fca5a5;
+ 
+      --color-border-tertiary:  rgba(255,255,255,0.10);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary:   rgba(255,255,255,0.28);
+    }
+  }
+ 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0 2rem}
+  .st{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 .75rem;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary)}
+  .sec{margin-bottom:2rem}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+  .ct{font-size:14px;font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .cb{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin:0}
+  .cb p{margin:3px 0}
+  code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+  .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--border-radius-md)}
+  .tb{background:#E6F1FB;color:#0C447C}
+  .tt{background:#E1F5EE;color:#085041}
+  .ta{background:#FAEEDA;color:#633806}
+  .tr{background:#FCEBEB;color:#791F1F}
+  .tp{background:#EEEDFE;color:#3C3489}
+  .tc{background:#FAECE7;color:#712B13}
+  .tg{background:#EAF3DE;color:#27500A}
+  .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .note{font-size:12px;color:var(--color-text-tertiary);margin-top:5px;font-style:italic}
+  .pill{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:20px;padding:2px 10px;color:var(--color-text-primary);display:inline-block}
+  .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">React cheat sheet covering components, JSX, hooks, state, context, performance, and patterns</h2>
+
+<div class="sec">
+  <p class="st">1 · mental model — how react thinks</p>
+  <div class="card">
+    <div class="cb">
+      <p>React is a UI library. Its one job: keep the DOM in sync with your state. You describe what the UI should look like for a given state, React figures out what changed and updates the DOM efficiently.</p>
+      <p style="margin-top:8px">Core loop: state changes → React re-renders affected components → React diffs the new virtual DOM against the previous one (reconciliation) → only real DOM changes are applied (commit phase).</p>
+      <p style="margin-top:8px">Everything is a component. Components are just functions that take props and return JSX. React calls these functions during render. If state or props change, the function runs again.</p>
+      <p style="margin-top:8px">Rendering ≠ painting. Rendering means React calling your component function. Painting means the browser updating pixels. React can render without anything visually changing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">2 · JSX</p>
+  <div class="card">
+    <div class="cb">
+      <p>JSX is not HTML. It compiles to <code>React.createElement()</code> calls. Rules that differ from HTML:</p>
+      <p style="margin-top:6px"><code>className</code> instead of <code>class</code>. <code>htmlFor</code> instead of <code>for</code>.</p>
+      <p><code>style</code> takes an object: <code>style={{ color: "red", fontSize: 16 }}</code> — camelCase properties, numbers for px values.</p>
+      <p>All tags must be closed: <code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>.</p>
+      <p>Must return a single root element. Use <code>&lt;Fragment&gt;</code> or <code>&lt;&gt;...&lt;/&gt;</code> to group without adding a DOM node.</p>
+      <p>JS expressions in curly braces: <code>{variable}</code>, <code>{fn()}</code>, <code>{condition ? "yes" : "no"}</code>. Statements (if, for) don't work directly — use ternary or move logic outside JSX.</p>
+      <p>Render lists with <code>.map()</code>. Each item needs a unique <code>key</code> prop — helps React identify which items changed. Keys must be stable, unique among siblings. Don't use array index as key if list can reorder.</p>
+      <p>Comments: <code>{/* comment */}</code></p>
+      <p>Conditional rendering: <code>{condition && &lt;Component /&gt;}</code> — watch out: <code>{0 && ...}</code> renders <code>0</code>, not nothing. Use <code>{!!count && ...}</code> or ternary.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">3 · components &amp; props</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">component basics</span></p>
+      <div class="cb">
+        <p>Function component — a JS function that returns JSX. Name must start with uppercase (React uses this to distinguish components from DOM tags).</p>
+        <p>Props — read-only data passed from parent. Destructure in params: <code>function Card({ title, onClick })</code>.</p>
+        <p>Default props: <code>function Btn({ size = "md" })</code></p>
+        <p><code>children</code> prop — whatever is between the opening and closing tags of the component. <code>&lt;Card&gt;content here&lt;/Card&gt;</code> → <code>props.children</code>.</p>
+        <p>Props spreading: <code>&lt;Input {...inputProps} /&gt;</code> — pass all properties of an object as props.</p>
+        <p>Never mutate props — they flow down one direction only (parent → child).</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">component patterns</span></p>
+      <div class="cb">
+        <p>Controlled component — input value driven by state. React is the source of truth.</p>
+        <p>Uncontrolled component — DOM manages its own state. Access via <code>ref</code>.</p>
+        <p>Compound components — a set of components designed to work together (e.g. <code>&lt;Select&gt;&lt;Option /&gt;&lt;/Select&gt;</code>). Share state via context.</p>
+        <p>Render props — pass a function as prop that returns JSX. Shares logic between components. Pattern mostly replaced by custom hooks.</p>
+        <p>HOC (Higher Order Component) — function that takes a component, returns enhanced component. <code>withAuth(Component)</code>. Still common in some libraries.</p>
+        <p>Lifting state up — when siblings need shared state, move it to the closest common ancestor and pass down as props.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">4 · useState</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>const [state, setState] = useState(initialValue)</code></p>
+      <p style="margin-top:8px"><code>setState(newValue)</code> — replaces state. <code>setState(prev => prev + 1)</code> — functional update, uses current value. Always use functional form when new state depends on old state (especially in async contexts or batched updates).</p>
+      <p style="margin-top:8px">State updates are asynchronous — <code>setState</code> doesn't immediately update the variable. The new value is available on the next render.</p>
+      <p>React batches multiple <code>setState</code> calls in event handlers into one render. In React 18, batching also happens in async code (timeouts, promises).</p>
+      <p style="margin-top:8px">For objects/arrays: state is replaced, not merged. Spread to preserve: <code>setState(prev => ({ ...prev, key: newVal }))</code>.</p>
+      <p>Don't mutate state directly — <code>state.push(item)</code> won't trigger re-render. Always create a new reference.</p>
+      <p><code>useState(fn)</code> — lazy initialization. Function runs only on first render. Use for expensive initial computation.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">5 · useEffect</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>useEffect(setup, dependencies)</code> — run side effects after render. Fetching data, subscriptions, DOM manipulation, timers.</p>
+      <p style="margin-top:8px">Dependency array controls when it runs:</p>
+      <p><code>useEffect(fn)</code> — no array. Runs after every render. Rarely what you want.</p>
+      <p><code>useEffect(fn, [])</code> — empty array. Runs once after first render (mount). Like componentDidMount.</p>
+      <p><code>useEffect(fn, [a, b])</code> — runs when <code>a</code> or <code>b</code> changes.</p>
+      <p style="margin-top:8px">Cleanup: return a function from setup. Runs before the next effect runs and on unmount. Use to cancel subscriptions, clear timers, abort fetches.</p>
+      <p style="margin-top:8px">In React 18 strict mode (dev only), effects run twice on mount — to catch cleanup bugs. Your cleanup function must properly undo the setup.</p>
+      <p style="margin-top:8px">Don't put async functions directly in useEffect. Create async function inside and call it: <code>useEffect(() => { const fn = async () => { ... }; fn(); }, [])</code></p>
+      <p class="note">If something doesn't need to be in sync with render, it doesn't need useEffect. Data fetching → use a library (TanStack Query). Computed values → derive during render, no effect needed.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">6 · useRef</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>const ref = useRef(initialValue)</code> — returns a mutable object <code>{ current: initialValue }</code>. Changing <code>ref.current</code> does NOT trigger re-render. Persists across renders.</p>
+      <p style="margin-top:8px">Two main uses:</p>
+      <p>1. DOM access — <code>&lt;input ref={ref} /&gt;</code> → <code>ref.current</code> is the DOM element. Use for focus, scroll, measuring, integrating with non-React libraries.</p>
+      <p>2. Mutable value that survives renders without causing them — storing previous state, timer IDs, abort controllers, flags like "is this the first render".</p>
+      <p style="margin-top:8px"><code>useImperativeHandle(ref, () => ({ focus, reset }))</code> — with <code>forwardRef</code>, expose specific methods to parent instead of the whole DOM node.</p>
+      <p><code>forwardRef(fn)</code> — wrap component to accept a ref from parent. Needed when parent needs to access a child's DOM node.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">7 · useMemo &amp; useCallback</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">useMemo</span></p>
+      <div class="cb">
+        <p><code>const result = useMemo(() => expensiveCalc(a, b), [a, b])</code></p>
+        <p>Memoizes the return value. Recomputes only when dependencies change. Use for expensive calculations that would be wasteful to redo every render.</p>
+        <p style="margin-top:6px">Also use to preserve referential equality of objects/arrays passed as props — prevents child re-renders that only happen because the parent created a new object reference.</p>
+        <p class="note">Don't overuse. Memoization itself has a cost. Only add when you can measure a problem.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">useCallback</span></p>
+      <div class="cb">
+        <p><code>const fn = useCallback(() => doThing(a), [a])</code></p>
+        <p>Memoizes the function itself. Returns the same function reference across renders unless dependencies change.</p>
+        <p style="margin-top:6px">Why it matters: functions defined in a component body are recreated every render. If you pass them as props to memoized children (<code>React.memo</code>), a new function reference causes unnecessary re-renders.</p>
+        <p>Use with: <code>React.memo</code> wrapped children, dependency arrays of other hooks, event handlers passed down deep trees.</p>
+        <p class="note"><code>useCallback(fn, deps)</code> is equivalent to <code>useMemo(() => fn, deps)</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">8 · useReducer</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>const [state, dispatch] = useReducer(reducer, initialState)</code></p>
+      <p style="margin-top:8px">Alternative to useState for complex state logic. Reducer is a pure function: <code>(state, action) => newState</code>. Dispatch sends actions to the reducer.</p>
+      <p>When to use over useState: state has multiple sub-values that change together, next state depends on previous in complex ways, logic is complex enough to test separately, state transitions need to be explicit and named.</p>
+      <p style="margin-top:8px"><code>dispatch({ type: "INCREMENT", payload: 1 })</code> — action is typically an object with a <code>type</code> string.</p>
+      <p>Lazy init: <code>useReducer(reducer, initialArg, initFn)</code> — <code>initFn(initialArg)</code> computes initial state. For expensive initialization.</p>
+      <p class="note">useReducer + Context = lightweight Redux. Good enough for most apps without a state management library.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">9 · useContext</p>
+  <div class="card">
+    <div class="cb">
+      <p>Context lets you pass data deep through the component tree without prop drilling.</p>
+      <p style="margin-top:8px">Create: <code>const ThemeContext = createContext(defaultValue)</code></p>
+      <p>Provide: <code>&lt;ThemeContext.Provider value={theme}&gt;...&lt;/ThemeContext.Provider&gt;</code> — all descendants can access this value.</p>
+      <p>Consume: <code>const theme = useContext(ThemeContext)</code> — reads the nearest Provider's value above in the tree.</p>
+      <p style="margin-top:8px">When the Provider's value changes, ALL consumers re-render. To prevent this, memoize the value: <code>const value = useMemo(() => ({ user, logout }), [user])</code></p>
+      <p>Split contexts by how often they change — don't put everything in one context. A frequently-changing value will trigger re-renders on all consumers even if they only need the stable part.</p>
+      <p>Good for: theme, locale, auth user, feature flags. Not a replacement for all state management — local state still belongs in components.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">10 · custom hooks</p>
+  <div class="card">
+    <div class="cb">
+      <p>A custom hook is just a function that starts with <code>use</code> and calls other hooks inside. Extracts and reuses stateful logic between components without changing component hierarchy.</p>
+      <p style="margin-top:8px">Common custom hooks to know how to build: <code>useLocalStorage</code>, <code>useDebounce</code>, <code>useFetch</code>, <code>useToggle</code>, <code>usePrevious</code>, <code>useMediaQuery</code>, <code>useClickOutside</code>, <code>useEventListener</code>.</p>
+      <p style="margin-top:8px">Rules of hooks apply inside custom hooks too. Custom hooks can return anything — state, functions, refs, objects.</p>
+      <p>Key insight: the logic is shared, not the state. Each component that calls the hook gets its own independent state instance.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">11 · rules of hooks</p>
+  <div class="card">
+    <div class="cb">
+      <p>1. Only call hooks at the top level — not inside loops, conditions, or nested functions. React depends on the call order being the same every render to associate state with the right hook.</p>
+      <p>2. Only call hooks from React function components or custom hooks — not plain JS functions, class methods, event handlers outside components.</p>
+      <p style="margin-top:8px">The eslint-plugin-react-hooks enforces these automatically. Set it up and trust it.</p>
+      <p class="note">If you feel the urge to put a hook inside a condition, the condition itself probably needs to be inside the hook, or you need to restructure your component.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">12 · performance optimization</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">React.memo</span></p>
+      <div class="cb">
+        <p><code>export default React.memo(MyComponent)</code> — wraps component. Skips re-render if props haven't changed (shallow comparison).</p>
+        <p>Only helps if the parent renders frequently but the child's props are stable. If props change every render, memo does nothing.</p>
+        <p>Custom comparison: <code>React.memo(Comp, (prevProps, nextProps) => areEqual)</code> — return true to skip re-render.</p>
+        <p>Combine with <code>useCallback</code> for function props and <code>useMemo</code> for object props — otherwise new references break memo.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">code splitting</span></p>
+      <div class="cb">
+        <p><code>const Comp = lazy(() => import("./Comp"))</code> — dynamic import. Component loads only when needed.</p>
+        <p>Wrap with <code>&lt;Suspense fallback={&lt;Spinner /&gt;}&gt;</code> — shows fallback while component loads.</p>
+        <p>Split by route — each page loads its own bundle. Most impactful split.</p>
+        <p>Split heavy components — rich text editors, charts, maps — don't load them until needed.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">avoiding re-renders</span></p>
+      <div class="cb">
+        <p>State should live as close to where it's used as possible — don't lift state higher than needed.</p>
+        <p>Colocate state — if only one component uses a piece of state, keep it there, not in a parent.</p>
+        <p>Children as props — <code>&lt;Parent&gt;&lt;Child /&gt;&lt;/Parent&gt;</code> — Child doesn't re-render when Parent's state changes because Child's reference is stable (defined by Parent's parent).</p>
+        <p>Avoid creating objects/arrays/functions inline in JSX — they're new references every render.</p>
+        <p><code>useTransition</code> — mark state updates as non-urgent. UI stays responsive while expensive update processes in background.</p>
+        <p><code>useDeferredValue(value)</code> — defer re-rendering with a stale value. Show previous result while computing new one.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">lists performance</span></p>
+      <div class="cb">
+        <p>Keys must be stable and unique — never use Math.random() as key.</p>
+        <p>Virtualization — for very long lists (1000+ items), render only visible items. Use <code>react-window</code> or <code>react-virtual</code>.</p>
+        <p>Pagination or infinite scroll — load data in chunks instead of all at once.</p>
+        <p>Memo individual list items — <code>React.memo(ListItem)</code> — so only changed items re-render when list updates.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">13 · data fetching</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">fetch in useEffect (basic)</span></p>
+      <div class="cb">
+        <p>Pattern: loading state + error state + data state. Fetch in <code>useEffect</code>, set all three.</p>
+        <p>Cleanup: use <code>AbortController</code> to cancel in-flight requests when component unmounts or deps change. Prevents setting state on unmounted component.</p>
+        <p>Race conditions: if user triggers multiple requests, only the last response should win. AbortController handles this.</p>
+        <p class="note">Manual fetch in useEffect gets messy fast — caching, refetching, deduplication all need to be built manually.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">TanStack Query (recommended)</span></p>
+      <div class="cb">
+        <p><code>useQuery({ queryKey: ["users"], queryFn: fetchUsers })</code> — handles loading, error, caching, background refetch, stale-while-revalidate automatically.</p>
+        <p><code>useMutation</code> — for POST/PUT/DELETE. Gives <code>mutate(data)</code> function. Handle <code>onSuccess</code> to invalidate queries.</p>
+        <p><code>queryClient.invalidateQueries(["users"])</code> — mark cached data as stale, triggers refetch.</p>
+        <p>Handles: caching, deduplication, background updates, pagination, optimistic updates, request retry.</p>
+        <p class="note">This is the standard in the ecosystem. Know the basics even if you haven't used it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">14 · event handling</p>
+  <div class="card">
+    <div class="cb">
+      <p>React uses synthetic events — a cross-browser wrapper around native events. Same API everywhere.</p>
+      <p>Pass handler reference, not a call: <code>onClick={handleClick}</code> not <code>onClick={handleClick()}</code>. The second one calls the function immediately on render.</p>
+      <p>Pass arguments: <code>onClick={() => handleDelete(id)}</code> — arrow function in JSX is fine for this, though it creates a new function each render.</p>
+      <p><code>e.preventDefault()</code> — prevent default browser behavior (form submit, link navigate).</p>
+      <p><code>e.stopPropagation()</code> — stop event bubbling up.</p>
+      <p>Controlled form: <code>onChange</code> updates state, <code>value</code> is bound to state. Every keystroke triggers a re-render.</p>
+      <p>Common events: <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>, <code>onKeyDown</code>, <code>onFocus</code>, <code>onBlur</code>, <code>onMouseEnter</code>, <code>onMouseLeave</code>, <code>onScroll</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">15 · common gotchas &amp; interview traps</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tr">state gotchas</span></p>
+      <div class="cb">
+        <p>State updates are batched — multiple <code>setState</code> calls in one event handler cause one re-render, not multiple.</p>
+        <p>Stale closures — a callback captures the value of state at the time it was created. If state updates, old callbacks still reference the old value. Fix: use functional update form, or include value in dep array.</p>
+        <p>Setting state in render — causes infinite loop. Never call setState directly in the component body.</p>
+        <p>Object/array state — React checks reference equality. <code>setState(state)</code> with the same reference won't trigger re-render. Must create new reference.</p>
+        <p><code>useState</code> initial value only used once — passing a new value as initial doesn't reset state on re-render. Use <code>key</code> prop to reset, or <code>useEffect</code> to sync.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">useEffect gotchas</span></p>
+      <div class="cb">
+        <p>Missing dependencies — lint warning for a reason. Stale values inside effect without them in deps array.</p>
+        <p>Object/function in deps — new reference every render = effect runs every render. Memoize them first.</p>
+        <p>Don't fetch data without cleanup — unmounted component setState warning.</p>
+        <p>Infinite loop: effect sets state → re-render → effect runs again → sets state. Fix: check if value actually changed before setting state, or fix dep array.</p>
+        <p>useEffect is not for derived state — compute during render instead.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">rendering gotchas</span></p>
+      <div class="cb">
+        <p><code>key</code> on wrong element — putting key on a wrapper div instead of the component itself.</p>
+        <p>Changing <code>key</code> = destroy and remount component. Useful to reset state intentionally.</p>
+        <p>Conditional hook calls — breaks hook rules. React will throw in dev.</p>
+        <p>Direct DOM manipulation — bypasses React. Use refs carefully.</p>
+        <p>Returning null from component — valid. Component renders nothing but still mounts.</p>
+        <p>Fragments don't accept className or style — use a real element if you need those.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tg">things to know cold</span></p>
+      <div class="cb">
+        <p>React 18: automatic batching, concurrent rendering, <code>useTransition</code>, <code>useDeferredValue</code>, <code>Suspense</code> for data.</p>
+        <p>Reconciliation uses the <code>key</code> prop to match elements across renders. Same type + same key = update. Different type or key = unmount old, mount new.</p>
+        <p>Strict Mode — double invokes render and effects in dev to surface bugs. Not a problem in production.</p>
+        <p>Portals — render component into a different DOM node: <code>ReactDOM.createPortal(children, domNode)</code>. Used for modals, tooltips.</p>
+        <p>Error boundaries — class component with <code>componentDidCatch</code>. Catches render errors in children. Show fallback UI. No hook equivalent yet (use <code>react-error-boundary</code>).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

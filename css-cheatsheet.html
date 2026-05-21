@@ -1,0 +1,555 @@
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    /* fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+ 
+    /* border radius */
+    --border-radius-sm:  4px;
+    --border-radius-md:  8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+ 
+    /* backgrounds */
+    --color-background-primary:   #ffffff;
+    --color-background-secondary: #f5f5f4;
+    --color-background-tertiary:  #f0efed;
+    --color-background-info:      #eff6ff;
+    --color-background-success:   #f0fdf4;
+    --color-background-warning:   #fffbeb;
+    --color-background-danger:    #fef2f2;
+ 
+    /* text */
+    --color-text-primary:   #111110;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary:  #9ca3af;
+    --color-text-info:      #1d4ed8;
+    --color-text-success:   #15803d;
+    --color-text-warning:   #b45309;
+    --color-text-danger:    #b91c1c;
+ 
+    /* borders */
+    --color-border-tertiary: rgba(0, 0, 0, 0.10);
+    --color-border-secondary: rgba(0, 0, 0, 0.20);
+    --color-border-primary:   rgba(0, 0, 0, 0.30);
+    --color-border-info:      #93c5fd;
+    --color-border-success:   #86efac;
+    --color-border-warning:   #fcd34d;
+    --color-border-danger:    #fca5a5;
+  }
+ 
+  /* optional dark mode — remove if you only want light */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary:   #1c1c1b;
+      --color-background-secondary: #242423;
+      --color-background-tertiary:  #2a2a29;
+      --color-background-info:      #1e3a5f;
+      --color-background-success:   #14351f;
+      --color-background-warning:   #3d2e08;
+      --color-background-danger:    #3d1212;
+ 
+      --color-text-primary:   #f5f5f4;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary:  #6b7280;
+      --color-text-info:      #93c5fd;
+      --color-text-success:   #86efac;
+      --color-text-warning:   #fcd34d;
+      --color-text-danger:    #fca5a5;
+ 
+      --color-border-tertiary:  rgba(255,255,255,0.10);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary:   rgba(255,255,255,0.28);
+    }
+  }
+ 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0 2rem}
+  .sec-title{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 .75rem;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary)}
+  .sec{margin-bottom:2rem}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+  .card-title{font-size:14px;font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .cb{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin:0}
+  .cb p{margin:3px 0}
+  code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+  .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--border-radius-md);margin-right:4px}
+  .tb{background:#E6F1FB;color:#0C447C}
+  .tt{background:#E1F5EE;color:#085041}
+  .ta{background:#FAEEDA;color:#633806}
+  .tr{background:#FCEBEB;color:#791F1F}
+  .tp{background:#EEEDFE;color:#3C3489}
+  .tc{background:#FAECE7;color:#712B13}
+  .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .note{font-size:12px;color:var(--color-text-tertiary);margin-top:5px;font-style:italic}
+  .pill{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:20px;padding:2px 10px;color:var(--color-text-primary)}
+  .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .box-demo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .demo-box{background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px;font-size:12px;font-family:var(--font-mono);color:var(--color-text-secondary)}
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only">CSS cheat sheet covering selectors, box model, flexbox, grid, positioning, and more</h2>
+
+  <div class="sec">
+    <p class="sec-title">1 · the cascade — how CSS decides what wins</p>
+    <div class="card">
+      <div class="cb">
+        <p>When multiple rules target the same element, CSS uses three factors in order: <strong style="color:var(--color-text-primary)">origin → specificity → order</strong>.</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Origin</strong> — inline styles beat stylesheet rules. <code>!important</code> overrides everything (avoid unless absolutely needed).</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Specificity</strong> — a score calculated per selector. Higher score wins. The scoring (roughly):</p>
+        <p>· Inline style: 1000</p>
+        <p>· ID selector <code>#id</code>: 100</p>
+        <p>· Class, attribute, pseudo-class <code>.class</code> / <code>[attr]</code> / <code>:hover</code>: 10</p>
+        <p>· Element, pseudo-element <code>div</code> / <code>::before</code>: 1</p>
+        <p>· Universal selector <code>*</code>: 0</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Order</strong> — when specificity ties, the rule that appears last in the CSS wins.</p>
+        <p class="note">Common gotcha: a class selector always beats element selectors no matter how many you chain. <code>div div div</code> (score 3) still loses to <code>.box</code> (score 10).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">2 · selectors</p>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tb">basic</span></p>
+        <div class="cb">
+          <p><code>*</code> — universal, selects everything</p>
+          <p><code>div</code> — element type</p>
+          <p><code>.class</code> — class</p>
+          <p><code>#id</code> — ID (unique per page)</p>
+          <p><code>[attr]</code> — has attribute</p>
+          <p><code>[attr="val"]</code> — exact match</p>
+          <p><code>[attr^="val"]</code> — starts with</p>
+          <p><code>[attr$="val"]</code> — ends with</p>
+          <p><code>[attr*="val"]</code> — contains</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tt">combinators</span></p>
+        <div class="cb">
+          <p><code>A B</code> — descendant (any depth)</p>
+          <p><code>A &gt; B</code> — direct child only</p>
+          <p><code>A + B</code> — adjacent sibling (immediately after)</p>
+          <p><code>A ~ B</code> — general sibling (any after)</p>
+          <p><code>A, B</code> — group (applies to both)</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag ta">pseudo-classes</span></p>
+        <div class="cb">
+          <p><code>:hover</code> <code>:focus</code> <code>:active</code> — interaction states</p>
+          <p><code>:visited</code> — visited links</p>
+          <p><code>:first-child</code> <code>:last-child</code></p>
+          <p><code>:nth-child(n)</code> — <code>n</code> can be number, <code>odd</code>, <code>even</code>, or formula like <code>2n+1</code></p>
+          <p><code>:nth-of-type(n)</code> — like nth-child but among same-type siblings</p>
+          <p><code>:not(.class)</code> — negation</p>
+          <p><code>:is(h1, h2, h3)</code> — matches any in list</p>
+          <p><code>:where()</code> — like :is but zero specificity</p>
+          <p><code>:has(img)</code> — parent that contains img. Huge — now supported in all browsers.</p>
+          <p><code>:checked</code> <code>:disabled</code> <code>:required</code> — form states</p>
+          <p><code>:empty</code> — no children</p>
+          <p><code>:root</code> — the html element. Used for CSS custom properties.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tp">pseudo-elements</span></p>
+        <div class="cb">
+          <p><code>::before</code> <code>::after</code> — insert content before/after element. Requires <code>content: ""</code> property even if empty.</p>
+          <p><code>::placeholder</code> — style input placeholder text</p>
+          <p><code>::selection</code> — style highlighted text</p>
+          <p><code>::first-line</code> <code>::first-letter</code></p>
+          <p><code>::marker</code> — style list bullets/numbers</p>
+          <p class="note">Double colon <code>::</code> is modern standard. Single colon <code>:before</code> is legacy but still works.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">3 · the box model — everything is a box</p>
+    <div class="card">
+      <div class="cb">
+        <p>Every element is a rectangular box with four layers from inside out: <strong style="color:var(--color-text-primary)">content → padding → border → margin</strong>.</p>
+        <p style="margin-top:8px"><code>box-sizing: content-box</code> (default) — width/height only counts content. Padding and border add to total size. Very confusing.</p>
+        <p><code>box-sizing: border-box</code> — width/height includes padding and border. What you set is what you get. Always use this. Put it on <code>*</code>.</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Margin collapse</strong> — vertical margins between block elements collapse into one. Two adjacent elements with <code>margin-bottom: 20px</code> and <code>margin-top: 30px</code> result in 30px gap (the larger one), not 50px. Horizontal margins never collapse.</p>
+        <p style="margin-top:8px"><code>outline</code> — like border but doesn't take up space. Doesn't affect layout. Often used for focus rings.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">4 · display</p>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tb">display values</span></p>
+        <div class="cb">
+          <p><code>block</code> — full width, starts new line</p>
+          <p><code>inline</code> — flows with text, no width/height control</p>
+          <p><code>inline-block</code> — flows with text but respects width/height/padding</p>
+          <p><code>none</code> — removed from layout entirely (unlike <code>visibility: hidden</code> which hides but keeps space)</p>
+          <p><code>flex</code> — enables flexbox on container</p>
+          <p><code>inline-flex</code> — flex but inline</p>
+          <p><code>grid</code> — enables grid on container</p>
+          <p><code>inline-grid</code> — grid but inline</p>
+          <p><code>contents</code> — element itself disappears, children act as if directly in parent</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tt">visibility vs display</span></p>
+        <div class="cb">
+          <p><code>display: none</code> — element is gone. No space. Not accessible to screen readers.</p>
+          <p><code>visibility: hidden</code> — invisible but space is preserved. Still in DOM.</p>
+          <p><code>opacity: 0</code> — invisible but space preserved. Still interactive (can be clicked).</p>
+          <p class="note">For accessibility, use <code>clip</code> technique for visually hidden but screen-reader-accessible content (the sr-only pattern).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">5 · flexbox — one-dimensional layout</p>
+    <div class="card">
+      <div class="cb">
+        <p>Flexbox handles layout in one direction at a time (row or column). Parent is the flex container, children are flex items.</p>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tb">container properties</span></p>
+        <div class="cb">
+          <p><code>display: flex</code> — activates flexbox</p>
+          <p><code>flex-direction: row | row-reverse | column | column-reverse</code></p>
+          <p><code>flex-wrap: nowrap | wrap | wrap-reverse</code> — wrap to next line if overflow</p>
+          <p><code>justify-content</code> — aligns along main axis (horizontal if row): <code>flex-start | flex-end | center | space-between | space-around | space-evenly</code></p>
+          <p><code>align-items</code> — aligns along cross axis (vertical if row): <code>flex-start | flex-end | center | stretch | baseline</code></p>
+          <p><code>align-content</code> — like align-items but for multiple rows (only when wrapping)</p>
+          <p><code>gap: 16px</code> — space between items. Can be <code>gap: row-gap col-gap</code></p>
+          <p><code>flex-flow</code> — shorthand for direction + wrap</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tt">item properties</span></p>
+        <div class="cb">
+          <p><code>flex-grow</code> — how much item grows to fill space. <code>1</code> = fill available space equally. Default 0.</p>
+          <p><code>flex-shrink</code> — how much item shrinks when space is tight. Default 1 (all shrink equally). <code>0</code> = never shrink.</p>
+          <p><code>flex-basis</code> — initial size before grow/shrink. Default <code>auto</code> (use width).</p>
+          <p><code>flex: 1</code> — shorthand for <code>1 1 0</code>. Makes item fill space equally with siblings.</p>
+          <p><code>flex: 0 0 200px</code> — fixed 200px, no grow, no shrink.</p>
+          <p><code>align-self</code> — overrides align-items for this item</p>
+          <p><code>order</code> — visual order. Default 0. Lower = earlier. Can be negative.</p>
+          <p><code>margin: auto</code> — on flex item, absorbs all available space in that direction. Classic trick: <code>margin-left: auto</code> pushes item to far right.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">6 · grid — two-dimensional layout</p>
+    <div class="card">
+      <div class="cb">
+        <p>Grid handles rows AND columns simultaneously. More powerful than flex for full page layouts.</p>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tb">defining the grid</span></p>
+        <div class="cb">
+          <p><code>display: grid</code> — activates grid</p>
+          <p><code>grid-template-columns: 200px 1fr 2fr</code> — defines column sizes. <code>fr</code> = fraction of remaining space.</p>
+          <p><code>grid-template-rows: auto 1fr auto</code> — defines row sizes.</p>
+          <p><code>repeat(3, 1fr)</code> — shorthand for <code>1fr 1fr 1fr</code></p>
+          <p><code>repeat(auto-fit, minmax(200px, 1fr))</code> — responsive columns. Fills row with as many 200px+ columns as fit. Best trick in CSS.</p>
+          <p><code>auto-fill</code> vs <code>auto-fit</code> — auto-fill keeps empty tracks, auto-fit collapses them. Use auto-fit almost always.</p>
+          <p><code>grid-template-areas</code> — name regions visually in CSS. Then assign items with <code>grid-area: name</code>.</p>
+          <p><code>gap: 16px</code> — space between rows and columns</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tt">placing items</span></p>
+        <div class="cb">
+          <p><code>grid-column: 1 / 3</code> — span from column line 1 to 3 (spans 2 columns)</p>
+          <p><code>grid-column: span 2</code> — span 2 columns from current position</p>
+          <p><code>grid-row: 1 / -1</code> — span full height. <code>-1</code> = last line.</p>
+          <p><code>grid-area: header</code> — place in named area</p>
+          <p><code>justify-items</code> — aligns items horizontally within their cell</p>
+          <p><code>align-items</code> — aligns items vertically within their cell</p>
+          <p><code>justify-self / align-self</code> — same but per item</p>
+          <p><code>place-items: center</code> — shorthand for both. Center everything in cells.</p>
+          <p class="note">Grid lines start at 1, not 0. Negative lines count from the end.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">7 · positioning</p>
+    <div class="card">
+      <div class="cb">
+        <p><code>position: static</code> (default) — normal document flow. <code>top/left/right/bottom</code> have no effect.</p>
+        <p style="margin-top:8px"><code>position: relative</code> — stays in normal flow but you can offset it with <code>top/left/etc</code>. Its original space is preserved. Also creates a stacking context and becomes the reference point for absolute children.</p>
+        <p style="margin-top:8px"><code>position: absolute</code> — removed from normal flow. Positioned relative to nearest ancestor with <code>position</code> that isn't static. If none found, relative to initial containing block (viewport). Classic pattern: parent <code>relative</code>, child <code>absolute</code>.</p>
+        <p style="margin-top:8px"><code>position: fixed</code> — removed from flow. Positioned relative to viewport. Stays put on scroll. Used for navbars, modals.</p>
+        <p style="margin-top:8px"><code>position: sticky</code> — hybrid. Acts like relative until it hits a scroll threshold, then acts like fixed. Stays within its parent. Used for sticky table headers, section labels.</p>
+        <p style="margin-top:8px"><code>z-index</code> — controls stack order. Only works on positioned elements (non-static). Higher z-index = on top. Creates a stacking context.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">8 · typography</p>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tb">font properties</span></p>
+        <div class="cb">
+          <p><code>font-family: 'Inter', sans-serif</code> — list fallbacks. Last one should be generic: <code>serif, sans-serif, monospace</code>.</p>
+          <p><code>font-size</code> — use <code>rem</code> for accessibility. <code>1rem</code> = browser default (usually 16px). <code>em</code> is relative to parent font size.</p>
+          <p><code>font-weight: 400 | 700</code> — normal/bold. Or numeric 100-900.</p>
+          <p><code>font-style: italic | oblique</code></p>
+          <p><code>line-height: 1.5</code> — unitless preferred. Relative to font size. 1.4-1.7 for body.</p>
+          <p><code>letter-spacing: 0.05em</code></p>
+          <p><code>@font-face</code> — load custom fonts. Most use Google Fonts <code>&lt;link&gt;</code> instead.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tt">text properties</span></p>
+        <div class="cb">
+          <p><code>text-align: left | center | right | justify</code></p>
+          <p><code>text-decoration: none | underline | line-through</code></p>
+          <p><code>text-transform: uppercase | lowercase | capitalize</code></p>
+          <p><code>text-overflow: ellipsis</code> — shows ... when text overflows. Needs <code>overflow: hidden</code> and <code>white-space: nowrap</code> to work.</p>
+          <p><code>white-space: nowrap | pre | pre-wrap</code> — controls wrapping</p>
+          <p><code>word-break: break-all</code> — break long words (URLs)</p>
+          <p><code>overflow-wrap: break-word</code> — softer version, breaks only when necessary</p>
+          <p>Multi-line clamp: <code>display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">9 · colors &amp; backgrounds</p>
+    <div class="card">
+      <div class="cb">
+        <p>Color formats: <code>#hex</code>, <code>rgb()</code>, <code>rgba()</code>, <code>hsl()</code>, <code>hsla()</code>, named colors. Modern: <code>oklch()</code> for perceptually uniform colors.</p>
+        <p style="margin-top:8px"><code>opacity: 0.5</code> — affects element AND all children. Use <code>rgba(0,0,0,0.5)</code> or <code>color-mix()</code> if you only want transparent background.</p>
+        <p style="margin-top:8px"><code>background-color</code> — solid color</p>
+        <p><code>background-image: url(...)</code> — image background</p>
+        <p><code>background-size: cover | contain | 100%</code> — cover fills area (may crop). contain shows full image (may leave gaps).</p>
+        <p><code>background-position: center center</code></p>
+        <p><code>background-repeat: no-repeat | repeat-x</code></p>
+        <p><code>background-attachment: fixed</code> — parallax effect</p>
+        <p><code>background</code> — shorthand for all above</p>
+        <p style="margin-top:8px"><code>currentColor</code> — inherits the element's <code>color</code> value. Useful for SVG icons that should match text color.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">10 · sizing &amp; units</p>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag ta">absolute units</span></p>
+        <div class="cb">
+          <p><code>px</code> — pixels. Fixed. Use for borders, fine details.</p>
+          <p><code>pt, cm, mm</code> — print units. Rarely used in screen CSS.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tp">relative units</span></p>
+        <div class="cb">
+          <p><code>rem</code> — relative to root font size. Consistent. Best for font sizes and spacing.</p>
+          <p><code>em</code> — relative to parent's font size. Compounds. Use carefully.</p>
+          <p><code>%</code> — relative to parent dimension.</p>
+          <p><code>vw, vh</code> — viewport width/height. <code>100vh</code> = full screen height.</p>
+          <p><code>svh, dvh</code> — small/dynamic viewport height. Fix for mobile browser chrome (URL bar shrinks on scroll). Use <code>dvh</code> for truly full-screen mobile.</p>
+          <p><code>ch</code> — width of "0" character. Useful for text inputs (<code>width: 20ch</code>).</p>
+          <p><code>fr</code> — grid fraction unit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <p class="card-title"><span class="tag tb">sizing functions</span></p>
+      <div class="cb">
+        <p><code>min(200px, 50%)</code> — picks the smaller value. Responsive max-width without media query.</p>
+        <p><code>max(100px, 20%)</code> — picks the larger value. Minimum size guarantee.</p>
+        <p><code>clamp(min, ideal, max)</code> — responsive size with hard limits. E.g. <code>clamp(1rem, 2.5vw, 2rem)</code> for fluid type.</p>
+        <p><code>calc(100% - 2rem)</code> — arithmetic with mixed units.</p>
+        <p><code>min-content, max-content, fit-content</code> — size based on content.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">11 · responsive design</p>
+    <div class="card">
+      <div class="cb">
+        <p><strong style="color:var(--color-text-primary)">Media queries</strong> — apply styles at specific conditions:</p>
+        <p><code>@media (max-width: 768px) { ... }</code> — mobile-first reversed (desktop-first). Apply below 768px.</p>
+        <p><code>@media (min-width: 768px) { ... }</code> — mobile-first (preferred). Apply above 768px.</p>
+        <p><code>@media (prefers-color-scheme: dark)</code> — dark mode</p>
+        <p><code>@media (prefers-reduced-motion: reduce)</code> — disable animations for users who prefer it</p>
+        <p><code>@media print</code> — print styles</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Container queries</strong> — modern alternative. Respond to parent container size instead of viewport. <code>@container (min-width: 400px) { ... }</code>. Parent needs <code>container-type: inline-size</code>.</p>
+        <p style="margin-top:8px">Common breakpoints (rough): mobile &lt;480, tablet 480-768, desktop 768-1200, wide &gt;1200. Tailwind uses: sm 640, md 768, lg 1024, xl 1280.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">12 · custom properties (CSS variables)</p>
+    <div class="card">
+      <div class="cb">
+        <p>Declare on <code>:root</code> for global scope: <code>--color-primary: #3b82f6;</code></p>
+        <p>Use anywhere: <code>color: var(--color-primary);</code></p>
+        <p>Fallback value: <code>var(--color-primary, blue)</code> — uses blue if variable not set.</p>
+        <p style="margin-top:8px">Unlike preprocessor variables (Sass), CSS variables are live in the DOM — you can change them with JS, override per component, and they work with <code>calc()</code>.</p>
+        <p>Scoped to component: declare on a class instead of <code>:root</code>, only children inherit it.</p>
+        <p style="margin-top:8px">Dark mode pattern: redefine variables inside <code>@media (prefers-color-scheme: dark)</code> or a <code>[data-theme="dark"]</code> attribute. Only the variable values change, all the rules stay the same.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">13 · transitions &amp; animations</p>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tb">transitions</span></p>
+        <div class="cb">
+          <p>Animate between two states (e.g. hover). Define on the base state, not the hover state.</p>
+          <p><code>transition: property duration easing delay</code></p>
+          <p><code>transition: all 0.3s ease</code> — animate all properties</p>
+          <p><code>transition: color 0.2s ease, transform 0.3s ease-out</code> — multiple</p>
+          <p>Easing: <code>ease | ease-in | ease-out | ease-in-out | linear | cubic-bezier()</code></p>
+          <p class="note">Avoid transitioning <code>all</code> in production — can animate unintended properties.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tt">animations</span></p>
+        <div class="cb">
+          <p>Define with <code>@keyframes</code>, apply with <code>animation</code> property.</p>
+          <p><code>animation: name duration easing delay iteration direction fill-mode</code></p>
+          <p><code>animation-iteration-count: infinite | 3</code></p>
+          <p><code>animation-direction: normal | reverse | alternate</code></p>
+          <p><code>animation-fill-mode: forwards</code> — keeps final state after animation ends</p>
+          <p><code>animation-play-state: paused</code> — pause via CSS or JS</p>
+          <p style="margin-top:6px">Performance tip: only animate <code>transform</code> and <code>opacity</code>. These are GPU-accelerated. Animating <code>width, height, top, left</code> causes reflows (slow).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">14 · transforms</p>
+    <div class="card">
+      <div class="cb">
+        <p>Transforms don't affect document flow — the element moves visually but its original space is preserved.</p>
+        <p style="margin-top:8px">
+          <code>translate(x, y)</code> — move. Use instead of <code>top/left</code> for animations.<br>
+          <code>scale(1.2)</code> — scale up 20%. <code>scale(0.5)</code> — half size.<br>
+          <code>rotate(45deg)</code> — rotate clockwise.<br>
+          <code>skew(10deg)</code> — skew.<br>
+          <code>matrix()</code> — all transforms as one matrix. Rarely written by hand.
+        </p>
+        <p style="margin-top:8px"><code>transform-origin: center</code> — point of transformation. Default center. E.g. <code>top left</code> for fold effects.</p>
+        <p><code>transform: translateX(-50%) translateY(-50%)</code> — classic centering trick with absolute positioning.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">15 · overflow &amp; scrolling</p>
+    <div class="card">
+      <div class="cb">
+        <p><code>overflow: visible | hidden | scroll | auto</code></p>
+        <p><code>auto</code> — only shows scrollbar when needed. Best choice usually.</p>
+        <p><code>hidden</code> — clips content and hides scrollbar. Also creates a new block formatting context (clears floats).</p>
+        <p><code>overflow-x / overflow-y</code> — control each axis independently.</p>
+        <p style="margin-top:8px"><code>scroll-behavior: smooth</code> — smooth scrolling for anchor links. Put on <code>html</code> or the scrolling container.</p>
+        <p><code>overscroll-behavior: contain</code> — prevent scroll from propagating to parent. Stops page from scrolling when modal is fully scrolled.</p>
+        <p><code>scroll-snap-type: x mandatory</code> — snap scrolling. On container. Items use <code>scroll-snap-align: start</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">16 · filters &amp; effects</p>
+    <div class="card">
+      <div class="cb">
+        <p><code>filter: blur(4px) brightness(0.8) contrast(1.2) grayscale(1) invert(1) sepia(0.5)</code></p>
+        <p><code>backdrop-filter: blur(10px)</code> — blur content behind element. Used for frosted glass UI. Requires transparent background.</p>
+        <p><code>mix-blend-mode: multiply | screen | overlay</code> — how element blends with what's behind it.</p>
+        <p><code>clip-path: circle(50%) | polygon(...) | inset(...)</code> — clip element to a shape.</p>
+        <p><code>object-fit: cover | contain | fill</code> — how <code>img</code> or <code>video</code> fills its box. Like <code>background-size</code> but for replaced elements.</p>
+        <p><code>object-position: center top</code> — like background-position for replaced elements.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="sec-title">17 · common patterns &amp; interview gotchas</p>
+    <div class="g2">
+      <div class="card">
+        <p class="card-title"><span class="tag tr">gotchas</span></p>
+        <div class="cb">
+          <p>· <code>margin: auto</code> centers block elements horizontally (with a fixed width). Doesn't center vertically in normal flow.</p>
+          <p>· <code>%</code> height on an element requires parent to have defined height.</p>
+          <p>· Flex/grid items ignore <code>float</code>.</p>
+          <p>· <code>z-index</code> only works on non-static positioned elements.</p>
+          <p>· Pseudo-elements need <code>content</code> property or they don't appear.</p>
+          <p>· <code>transition</code> doesn't work on <code>display</code> property (can't fade display:none in). Use <code>opacity + visibility</code> combo or <code>@starting-style</code>.</p>
+          <p>· Stacking context: any element with <code>position + z-index</code>, <code>opacity &lt; 1</code>, <code>transform</code>, or <code>filter</code> creates a new stacking context. Children z-index only compete within it.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag ta">centering cheatsheet</span></p>
+        <div class="cb">
+          <p>Horizontally center block: <code>margin: 0 auto</code> + fixed width</p>
+          <p>Horizontally center inline: <code>text-align: center</code> on parent</p>
+          <p>Center with flex: <code>display:flex; justify-content:center; align-items:center</code></p>
+          <p>Center with grid: <code>display:grid; place-items:center</code></p>
+          <p>Center absolute element: <code>top:50%; left:50%; transform:translate(-50%,-50%)</code></p>
+          <p>Center absolute with new CSS: <code>inset:0; margin:auto</code> + defined width/height</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tp">useful modern CSS</span></p>
+        <div class="cb">
+          <p><code>:is(), :where()</code> — simplify selector lists</p>
+          <p><code>:has()</code> — parent selector. Finally.</p>
+          <p><code>gap</code> on flex — no more margin hacks</p>
+          <p><code>aspect-ratio: 16/9</code> — maintain aspect ratio without padding tricks</p>
+          <p><code>logical properties</code> — <code>margin-inline-start</code> instead of <code>margin-left</code> for RTL support</p>
+          <p><code>@layer</code> — cascade layers. Organize CSS without specificity wars.</p>
+          <p><code>color-mix(in srgb, red 50%, blue)</code> — mix colors natively</p>
+          <p><code>@starting-style</code> — animate elements entering the DOM (finally!)</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tc">inheritance</span></p>
+        <div class="cb">
+          <p>Some properties inherit from parent automatically: <code>color, font-*, line-height, letter-spacing, text-align, visibility, cursor</code></p>
+          <p>Most don't inherit: <code>margin, padding, border, background, width, height, display, position</code></p>
+          <p><code>inherit</code> — force any property to inherit from parent</p>
+          <p><code>initial</code> — reset to browser default</p>
+          <p><code>unset</code> — inherit if inheritable, otherwise initial</p>
+          <p><code>revert</code> — reset to browser stylesheet value</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

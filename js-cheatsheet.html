@@ -1,0 +1,548 @@
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    /* fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+ 
+    /* border radius */
+    --border-radius-sm:  4px;
+    --border-radius-md:  8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+ 
+    /* backgrounds */
+    --color-background-primary:   #ffffff;
+    --color-background-secondary: #f5f5f4;
+    --color-background-tertiary:  #f0efed;
+    --color-background-info:      #eff6ff;
+    --color-background-success:   #f0fdf4;
+    --color-background-warning:   #fffbeb;
+    --color-background-danger:    #fef2f2;
+ 
+    /* text */
+    --color-text-primary:   #111110;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary:  #9ca3af;
+    --color-text-info:      #1d4ed8;
+    --color-text-success:   #15803d;
+    --color-text-warning:   #b45309;
+    --color-text-danger:    #b91c1c;
+ 
+    /* borders */
+    --color-border-tertiary: rgba(0, 0, 0, 0.10);
+    --color-border-secondary: rgba(0, 0, 0, 0.20);
+    --color-border-primary:   rgba(0, 0, 0, 0.30);
+    --color-border-info:      #93c5fd;
+    --color-border-success:   #86efac;
+    --color-border-warning:   #fcd34d;
+    --color-border-danger:    #fca5a5;
+  }
+ 
+  /* optional dark mode — remove if you only want light */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary:   #1c1c1b;
+      --color-background-secondary: #242423;
+      --color-background-tertiary:  #2a2a29;
+      --color-background-info:      #1e3a5f;
+      --color-background-success:   #14351f;
+      --color-background-warning:   #3d2e08;
+      --color-background-danger:    #3d1212;
+ 
+      --color-text-primary:   #f5f5f4;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary:  #6b7280;
+      --color-text-info:      #93c5fd;
+      --color-text-success:   #86efac;
+      --color-text-warning:   #fcd34d;
+      --color-text-danger:    #fca5a5;
+ 
+      --color-border-tertiary:  rgba(255,255,255,0.10);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary:   rgba(255,255,255,0.28);
+    }
+  }
+ 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0 2rem}
+  .st{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 .75rem;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary)}
+  .sec{margin-bottom:2rem}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+  .ct{font-size:14px;font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .cb{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin:0}
+  .cb p{margin:3px 0}
+  code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+  .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--border-radius-md)}
+  .tb{background:#E6F1FB;color:#0C447C}
+  .tt{background:#E1F5EE;color:#085041}
+  .ta{background:#FAEEDA;color:#633806}
+  .tr{background:#FCEBEB;color:#791F1F}
+  .tp{background:#EEEDFE;color:#3C3489}
+  .tc{background:#FAECE7;color:#712B13}
+  .tg{background:#EAF3DE;color:#27500A}
+  .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .note{font-size:12px;color:var(--color-text-tertiary);margin-top:5px;font-style:italic}
+  .pill{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:20px;padding:2px 10px;color:var(--color-text-primary);display:inline-block}
+  .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">JavaScript cheat sheet covering types, scope, closures, async, DOM, arrays, objects, and interview patterns</h2>
+
+<div class="sec">
+  <p class="st">1 · types &amp; type coercion</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">primitives</span></p>
+      <div class="cb">
+        <p>7 primitives: <code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>symbol</code></p>
+        <p>Everything else is an object (arrays, functions, dates, etc.)</p>
+        <p>Primitives are immutable and compared by value. Objects are compared by reference.</p>
+        <p><code>typeof null === "object"</code> — historic bug in JS. Null is not an object.</p>
+        <p><code>typeof function(){} === "function"</code> — functions are objects but typeof returns "function".</p>
+        <p><code>typeof undefined === "undefined"</code></p>
+        <p><code>NaN</code> is type number. <code>NaN !== NaN</code> — the only value not equal to itself. Check with <code>Number.isNaN()</code>, not <code>isNaN()</code> (which coerces first).</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tr">coercion gotchas</span></p>
+      <div class="cb">
+        <p><code>==</code> does type coercion. <code>===</code> does not. Always use <code>===</code>.</p>
+        <p><code>"5" == 5</code> → true. <code>"5" === 5</code> → false.</p>
+        <p><code>null == undefined</code> → true. <code>null === undefined</code> → false.</p>
+        <p><code>null == 0</code> → false. Null only loosely equals undefined.</p>
+        <p><code>[] + []</code> → <code>""</code>. <code>[] + {}</code> → <code>"[object Object]"</code>.</p>
+        <p><code>+</code> with a string → concatenation. <code>+</code> with numbers → addition.</p>
+        <p>Falsy values: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>0n</code>. Everything else is truthy (including <code>[]</code>, <code>{}</code>, <code>"0"</code>).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">2 · var, let, const — scope &amp; hoisting</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>var</code> — function-scoped. Hoisted and initialized as <code>undefined</code>. Can be re-declared. Leaks out of blocks (if, for). Avoid.</p>
+      <p><code>let</code> — block-scoped. Hoisted but NOT initialized (temporal dead zone). Can be reassigned. Cannot be re-declared in same scope.</p>
+      <p><code>const</code> — block-scoped. Must be initialized at declaration. Cannot be reassigned. But objects/arrays it points to ARE mutable.</p>
+      <p style="margin-top:8px">Temporal dead zone (TDZ): the period between entering a scope and the <code>let/const</code> declaration line. Accessing the variable in this zone throws <code>ReferenceError</code>.</p>
+      <p style="margin-top:8px">Hoisting: declarations are moved to top of their scope during compilation. <code>var</code> → hoisted + initialized to undefined. <code>let/const</code> → hoisted but NOT initialized. Function declarations → hoisted entirely (body too). Function expressions → only the variable is hoisted.</p>
+      <p class="note">Use const by default. Use let when you need to reassign. Never use var.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">3 · functions</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">function types</span></p>
+      <div class="cb">
+        <p><code>function foo() {}</code> — function declaration. Fully hoisted. Can be called before definition.</p>
+        <p><code>const foo = function() {}</code> — function expression. Not hoisted. Anonymous unless named.</p>
+        <p><code>const foo = () => {}</code> — arrow function. No own <code>this</code>, no <code>arguments</code>, no <code>prototype</code>. Cannot be used as constructor.</p>
+        <p><code>const foo = () => value</code> — implicit return when no braces.</p>
+        <p><code>const foo = ({a, b}) => a + b</code> — destructured params.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">parameters</span></p>
+      <div class="cb">
+        <p>Default params: <code>function greet(name = "World") {}</code></p>
+        <p>Rest params: <code>function sum(...nums) {}</code> — collects remaining args into array. Must be last param.</p>
+        <p>Spread in call: <code>sum(...arr)</code> — expands array as arguments.</p>
+        <p><code>arguments</code> — array-like object in regular functions. Contains all passed args. Not available in arrow functions.</p>
+        <p>JS doesn't enforce param count. Extra args are ignored (or in <code>arguments</code>). Missing args are <code>undefined</code>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">closures</span></p>
+      <div class="cb">
+        <p>A closure is a function that remembers variables from its outer scope even after that scope has finished executing.</p>
+        <p style="margin-top:6px">Every function in JS is a closure. The inner function retains a reference to the outer function's variables — not a copy.</p>
+        <p style="margin-top:6px">Use cases: data privacy (module pattern), factory functions, memoization, event handlers that need state, currying.</p>
+        <p class="note">Classic gotcha: <code>var i</code> in a for loop closure — all closures share the same <code>i</code> reference. Fix: use <code>let</code> (block-scoped per iteration) or IIFE.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">higher-order functions</span></p>
+      <div class="cb">
+        <p>Functions that take or return other functions.</p>
+        <p><code>map, filter, reduce, forEach, find, some, every</code> — all HOFs on arrays.</p>
+        <p>Currying: transforming <code>f(a, b)</code> into <code>f(a)(b)</code>. Useful for partial application.</p>
+        <p>Composition: <code>compose(f, g)(x)</code> = <code>f(g(x))</code>. Apply functions right to left.</p>
+        <p>Memoization: cache results of expensive function calls. Return cached result on same input.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">4 · this keyword</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>this</code> is determined by HOW a function is called, not where it's defined (except arrow functions).</p>
+      <p style="margin-top:8px">
+        Global context → <code>this</code> = <code>window</code> (browser) / <code>global</code> (Node). In strict mode → <code>undefined</code>.<br>
+        Method call: <code>obj.method()</code> → <code>this</code> = <code>obj</code>.<br>
+        Regular function call: <code>fn()</code> → <code>this</code> = global / undefined (strict).<br>
+        Arrow function → no own <code>this</code>. Inherits from enclosing lexical scope.<br>
+        Constructor: <code>new Fn()</code> → <code>this</code> = new object.<br>
+        Event listener → <code>this</code> = element that triggered event.
+      </p>
+      <p style="margin-top:8px"><code>call(thisArg, a, b)</code> — invoke function with explicit <code>this</code> and arguments listed.</p>
+      <p><code>apply(thisArg, [a, b])</code> — same but arguments as array.</p>
+      <p><code>bind(thisArg)</code> — returns new function with <code>this</code> permanently bound. Doesn't invoke.</p>
+      <p class="note">Arrow functions are the clean solution when you need to preserve outer <code>this</code> inside a callback.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">5 · prototypes &amp; classes</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">prototype chain</span></p>
+      <div class="cb">
+        <p>Every object has an internal <code>[[Prototype]]</code> link to another object. Property lookups walk this chain until found or <code>null</code> is reached.</p>
+        <p><code>Object.getPrototypeOf(obj)</code> — get prototype.</p>
+        <p><code>obj.hasOwnProperty("key")</code> — check own property, not inherited.</p>
+        <p><code>instanceof</code> — checks if constructor's prototype exists anywhere in object's prototype chain.</p>
+        <p>All objects ultimately inherit from <code>Object.prototype</code>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">ES6 classes</span></p>
+      <div class="cb">
+        <p>Syntactic sugar over prototype-based inheritance. Not a new OOP model.</p>
+        <p><code>constructor()</code> — runs on <code>new</code>. Initialize properties here.</p>
+        <p><code>extends</code> — inherit from parent class.</p>
+        <p><code>super()</code> — call parent constructor. Must call in child constructor before using <code>this</code>.</p>
+        <p><code>super.method()</code> — call parent method.</p>
+        <p><code>static method()</code> — called on class itself, not instances.</p>
+        <p>Private fields: <code>#field</code> — truly private, not accessible outside class.</p>
+        <p>Getters/setters: <code>get name() {}</code> / <code>set name(v) {}</code></p>
+        <p class="note">Classes are NOT hoisted like function declarations. Must define before use.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">6 · arrays — the methods you must know</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">mutating methods</span></p>
+      <div class="cb">
+        <p><code>push(...items)</code> — add to end. Returns new length.</p>
+        <p><code>pop()</code> — remove from end. Returns removed item.</p>
+        <p><code>shift()</code> — remove from start. Returns removed item.</p>
+        <p><code>unshift(...items)</code> — add to start. Returns new length.</p>
+        <p><code>splice(start, deleteCount, ...items)</code> — remove/insert at position. Mutates in place.</p>
+        <p><code>sort(compareFn)</code> — sorts in place. Default is string order (<code>[10, 2, 1].sort()</code> → <code>[1, 10, 2]</code>!). Use <code>(a, b) => a - b</code> for numeric.</p>
+        <p><code>reverse()</code> — reverses in place.</p>
+        <p><code>fill(val, start, end)</code> — fills range with value.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">non-mutating methods</span></p>
+      <div class="cb">
+        <p><code>map(fn)</code> — transform each item. Returns new array of same length.</p>
+        <p><code>filter(fn)</code> — keep items where fn returns true. Returns new array.</p>
+        <p><code>reduce(fn, initial)</code> — accumulate to single value. <code>fn(acc, cur, idx, arr)</code>.</p>
+        <p><code>find(fn)</code> — first item where fn is true. Returns item or undefined.</p>
+        <p><code>findIndex(fn)</code> — index of first match. -1 if not found.</p>
+        <p><code>some(fn)</code> — true if ANY item passes.</p>
+        <p><code>every(fn)</code> — true if ALL items pass.</p>
+        <p><code>includes(val)</code> — true if value exists.</p>
+        <p><code>indexOf(val)</code> — index of value. -1 if not found.</p>
+        <p><code>slice(start, end)</code> — copy portion. End is exclusive.</p>
+        <p><code>concat(...arrays)</code> — merge arrays.</p>
+        <p><code>flat(depth)</code> — flatten nested arrays.</p>
+        <p><code>flatMap(fn)</code> — map then flat(1). Very useful.</p>
+        <p><code>join(sep)</code> — array to string.</p>
+        <p><code>Array.from(iterable)</code> — convert to array (NodeList, string, Set, Map).</p>
+        <p><code>Array.isArray(val)</code> — check if array (typeof returns "object").</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">7 · objects</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">creating &amp; manipulating</span></p>
+      <div class="cb">
+        <p>Shorthand: <code>{ name, age }</code> instead of <code>{ name: name, age: age }</code>.</p>
+        <p>Computed keys: <code>{ [varName]: value }</code></p>
+        <p>Spread: <code>{ ...obj1, ...obj2 }</code> — shallow merge. Later keys win.</p>
+        <p><code>Object.assign(target, source)</code> — copies own enumerable properties. Mutates target.</p>
+        <p><code>Object.keys(obj)</code> — array of own keys.</p>
+        <p><code>Object.values(obj)</code> — array of own values.</p>
+        <p><code>Object.entries(obj)</code> — array of <code>[key, value]</code> pairs.</p>
+        <p><code>Object.fromEntries(entries)</code> — reverse of entries. Useful with Map.</p>
+        <p><code>Object.freeze(obj)</code> — make immutable (shallow).</p>
+        <p><code>Object.create(proto)</code> — create object with given prototype.</p>
+        <p>Optional chaining: <code>obj?.prop?.nested</code> — short-circuits to undefined instead of throwing.</p>
+        <p>Nullish coalescing: <code>val ?? "default"</code> — fallback only for null/undefined (not 0 or "").</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">destructuring</span></p>
+      <div class="cb">
+        <p>Object: <code>const { name, age } = person</code></p>
+        <p>Rename: <code>const { name: fullName } = person</code></p>
+        <p>Default: <code>const { name = "Anonymous" } = person</code></p>
+        <p>Nested: <code>const { address: { city } } = person</code></p>
+        <p>Array: <code>const [first, second, ...rest] = arr</code></p>
+        <p>Skip: <code>const [, second] = arr</code></p>
+        <p>In params: <code>function fn({ name, age }) {}</code></p>
+        <p>Swap: <code>[a, b] = [b, a]</code></p>
+        <p class="note">Destructuring creates new variables — it doesn't modify the original object.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">8 · async javascript</p>
+  <div class="card">
+    <p class="ct"><span class="tag tp">the event loop</span></p>
+    <div class="cb">
+      <p>JS is single-threaded. The event loop lets it handle async without blocking.</p>
+      <p>Call stack → executes synchronous code. Web APIs → handle async tasks (timers, fetch, DOM events). Callback queue (macrotask) → setTimeout, setInterval, I/O. Microtask queue → Promise callbacks, queueMicrotask. The event loop picks: run all microtasks first, then one macrotask, then all microtasks again, repeat.</p>
+      <p style="margin-top:6px"><code>console.log("A"); setTimeout(() => console.log("B"), 0); Promise.resolve().then(() => console.log("C")); console.log("D")</code> → A, D, C, B. C before B because microtasks (promises) run before macrotasks (setTimeout).</p>
+    </div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="card">
+      <p class="ct"><span class="tag tb">promises</span></p>
+      <div class="cb">
+        <p>A promise represents a future value. States: pending → fulfilled or rejected.</p>
+        <p><code>.then(onFulfilled, onRejected)</code> — chain success handler.</p>
+        <p><code>.catch(fn)</code> — handle rejection.</p>
+        <p><code>.finally(fn)</code> — runs regardless of outcome.</p>
+        <p><code>Promise.resolve(val)</code> — wrap value in resolved promise.</p>
+        <p><code>Promise.reject(err)</code> — wrap error in rejected promise.</p>
+        <p><code>Promise.all([p1, p2])</code> — wait for ALL. Rejects if ANY rejects.</p>
+        <p><code>Promise.allSettled([...])</code> — wait for ALL, never rejects. Returns array with status+value.</p>
+        <p><code>Promise.race([...])</code> — resolves/rejects with FIRST to settle.</p>
+        <p><code>Promise.any([...])</code> — resolves with first SUCCESS. Rejects only if all fail.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">async / await</span></p>
+      <div class="cb">
+        <p>Syntactic sugar over promises. Makes async code read like sync.</p>
+        <p><code>async function</code> — always returns a promise.</p>
+        <p><code>await</code> — pauses function execution until promise resolves. Can only use inside <code>async</code> function (or top-level module).</p>
+        <p>Error handling: wrap in <code>try/catch</code>. The catch block receives the rejection reason.</p>
+        <p>Parallel with await: don't <code>await</code> sequentially if independent. Use <code>Promise.all</code>:</p>
+        <p><code>const [a, b] = await Promise.all([fetchA(), fetchB()])</code></p>
+        <p>Await in loops: <code>for...of</code> works. <code>forEach</code> does NOT await — use <code>for...of</code> or <code>Promise.all</code> with <code>map</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">9 · DOM manipulation</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">selecting elements</span></p>
+      <div class="cb">
+        <p><code>document.querySelector(selector)</code> — first match. Returns element or null.</p>
+        <p><code>document.querySelectorAll(selector)</code> — all matches. Returns static NodeList.</p>
+        <p><code>document.getElementById(id)</code> — fastest single-element lookup.</p>
+        <p><code>document.getElementsByClassName()</code> — live HTMLCollection.</p>
+        <p><code>element.closest(selector)</code> — walk up DOM and find nearest matching ancestor.</p>
+        <p><code>element.matches(selector)</code> — test if element matches selector.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">manipulating</span></p>
+      <div class="cb">
+        <p><code>element.textContent</code> — get/set text. Strips HTML tags. Safer than innerHTML.</p>
+        <p><code>element.innerHTML</code> — get/set HTML. Be careful with user input (XSS risk).</p>
+        <p><code>element.setAttribute(name, val)</code> / <code>getAttribute</code> / <code>removeAttribute</code></p>
+        <p><code>element.classList.add/remove/toggle/contains/replace</code></p>
+        <p><code>element.style.property = value</code> — inline styles.</p>
+        <p><code>document.createElement(tag)</code> — create new element.</p>
+        <p><code>parent.appendChild(el)</code> / <code>parent.prepend(el)</code> / <code>parent.removeChild(el)</code></p>
+        <p><code>element.insertAdjacentHTML("beforeend", html)</code> — insert HTML at position without replacing.</p>
+        <p><code>element.remove()</code> — remove itself from DOM.</p>
+        <p><code>node.cloneNode(deep)</code> — clone element. deep=true clones children too.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">events</span></p>
+      <div class="cb">
+        <p><code>element.addEventListener(event, handler, options)</code></p>
+        <p><code>element.removeEventListener(event, handler)</code> — must pass same function reference.</p>
+        <p>Options: <code>{ once: true }</code> — auto-remove after first call. <code>{ passive: true }</code> — hint browser won't call preventDefault (better scroll perf). <code>{ capture: true }</code> — listen in capture phase.</p>
+        <p style="margin-top:6px">Event bubbling: events bubble UP the DOM by default (child → parent → document). <code>e.stopPropagation()</code> — stop bubbling. <code>e.preventDefault()</code> — stop default action (form submit, link navigate).</p>
+        <p>Event delegation: attach ONE listener to parent, check <code>e.target</code> inside. Better for dynamic elements and performance.</p>
+        <p><code>e.target</code> — element that triggered event. <code>e.currentTarget</code> — element listener is attached to.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">useful DOM APIs</span></p>
+      <div class="cb">
+        <p><code>element.getBoundingClientRect()</code> — position and size relative to viewport.</p>
+        <p><code>window.scrollY</code> / <code>window.scrollX</code> — scroll position.</p>
+        <p><code>element.scrollIntoView({ behavior: "smooth" })</code></p>
+        <p><code>IntersectionObserver</code> — detect when element enters viewport. Lazy loading, infinite scroll.</p>
+        <p><code>MutationObserver</code> — watch for DOM changes.</p>
+        <p><code>ResizeObserver</code> — watch for element size changes.</p>
+        <p><code>document.cookie</code> — read/write cookies (string parsing, painful). Use libraries or cookie APIs.</p>
+        <p><code>localStorage.setItem/getItem/removeItem</code> — persistent key-value. Strings only. Synchronous.</p>
+        <p><code>sessionStorage</code> — same API, clears when tab closes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">10 · fetch &amp; HTTP</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>fetch(url, options)</code> — returns a promise that resolves to a Response object.</p>
+      <p>Two-step: first await fetch (resolves when headers arrive), then await <code>.json()</code> or <code>.text()</code> (resolves when body is fully received).</p>
+      <p style="margin-top:8px"><code>fetch</code> only rejects on network failure. A 404 or 500 response is NOT a rejection — you must check <code>response.ok</code> or <code>response.status</code> manually.</p>
+      <p style="margin-top:8px">Common options: <code>method: "POST"</code>, <code>headers: { "Content-Type": "application/json" }</code>, <code>body: JSON.stringify(data)</code></p>
+      <p><code>AbortController</code> — cancel a fetch. Create controller, pass <code>signal</code> to fetch options, call <code>controller.abort()</code>.</p>
+      <p style="margin-top:8px">CORS: browser enforces same-origin policy. Server must send correct headers (<code>Access-Control-Allow-Origin</code>). Fetch can't bypass this — it's a browser security feature.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">11 · ES6+ features worth knowing</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">syntax</span></p>
+      <div class="cb">
+        <p>Template literals: <code>`Hello ${name}`</code> — multi-line, expression interpolation.</p>
+        <p>Tagged templates: <code>html`&lt;p&gt;${val}&lt;/p&gt;`</code> — function processes template. Used in styled-components, graphql.</p>
+        <p>Optional chaining: <code>obj?.a?.b</code> — stops at first nullish.</p>
+        <p>Nullish coalescing: <code>a ?? b</code> — b only if a is null/undefined.</p>
+        <p>Logical assignment: <code>a ||= b</code>, <code>a &&= b</code>, <code>a ??= b</code></p>
+        <p>Numeric separators: <code>1_000_000</code> — readable large numbers.</p>
+        <p>Short-circuit evaluation: <code>condition && doSomething()</code> — runs right side only if left is truthy.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">data structures</span></p>
+      <div class="cb">
+        <p><code>Map</code> — key-value, any type as key. Ordered. Has <code>size</code>. <code>.set/.get/.has/.delete/.forEach</code>. Better than object for dynamic keys.</p>
+        <p><code>Set</code> — unique values only. Any type. <code>.add/.has/.delete/.size</code>. Fast dedup: <code>[...new Set(arr)]</code>.</p>
+        <p><code>WeakMap / WeakSet</code> — keys must be objects. Keys are weakly referenced (can be garbage collected). No iteration. Used for private data attached to objects.</p>
+        <p>Symbol: unique primitive. <code>Symbol("desc")</code>. Used for unique object keys that won't clash.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">iterators &amp; generators</span></p>
+      <div class="cb">
+        <p>Iterable: any object with <code>[Symbol.iterator]</code> method. Arrays, strings, Maps, Sets are iterable.</p>
+        <p><code>for...of</code> — iterates values of iterables. Unlike <code>for...in</code> which iterates keys.</p>
+        <p>Generator: <code>function*</code> with <code>yield</code>. Pauses execution, produces values lazily. Returns an iterator.</p>
+        <p><code>yield</code> — pause and emit value. Execution resumes on <code>.next()</code>.</p>
+        <p>Use cases: infinite sequences, lazy evaluation, async control flow.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">modules</span></p>
+      <div class="cb">
+        <p>Named export: <code>export const fn = () => {}</code> — import as <code>import { fn } from "./file"</code></p>
+        <p>Default export: <code>export default fn</code> — import as <code>import fn from "./file"</code> (any name)</p>
+        <p>Re-export: <code>export { fn } from "./other"</code></p>
+        <p>Import all: <code>import * as utils from "./utils"</code></p>
+        <p>Dynamic import: <code>const mod = await import("./file")</code> — lazy load at runtime.</p>
+        <p>Modules are deferred by default, have their own scope, and run in strict mode.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">12 · error handling</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>try { } catch (e) { } finally { }</code> — catch runs on error, finally always runs.</p>
+      <p><code>e.message</code>, <code>e.name</code>, <code>e.stack</code> — properties of error object.</p>
+      <p>Error types: <code>Error</code>, <code>TypeError</code>, <code>ReferenceError</code>, <code>SyntaxError</code>, <code>RangeError</code>, <code>URIError</code></p>
+      <p>Custom errors: <code>class ValidationError extends Error { constructor(msg) { super(msg); this.name = "ValidationError" } }</code></p>
+      <p><code>throw new Error("message")</code> — you can throw anything but throwing Error objects is best practice.</p>
+      <p style="margin-top:8px">Async error handling: <code>try/catch</code> with async/await, or <code>.catch()</code> on promises. Unhandled promise rejections will crash in Node.js.</p>
+      <p><code>window.onerror</code> / <code>window.onunhandledrejection</code> — global error catchers in browser.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">13 · patterns &amp; interview gotchas</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tr">common gotchas</span></p>
+      <div class="cb">
+        <p><code>[] == false</code> → true (coercion). <code>[] === false</code> → false.</p>
+        <p><code>0.1 + 0.2 !== 0.3</code> — floating point. Use <code>toFixed</code> or multiply to integers.</p>
+        <p>Mutating arrays/objects passed to functions mutates the original (passed by reference).</p>
+        <p><code>JSON.parse(JSON.stringify(obj))</code> — deep clone (but loses functions, undefined, Date becomes string).</p>
+        <p><code>for...in</code> on arrays iterates inherited enumerable properties too. Use <code>for...of</code> or <code>forEach</code>.</p>
+        <p>Callback hell — nested callbacks. Solved by promises/async-await.</p>
+        <p><code>setTimeout(fn, 0)</code> — not immediate. Runs after current call stack clears.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tg">useful patterns</span></p>
+      <div class="cb">
+        <p>IIFE: <code>(function() {})()</code> — immediately invoked. Creates isolated scope. Old pattern for encapsulation.</p>
+        <p>Module pattern: closure to create private state with public API.</p>
+        <p>Debounce: delay execution until N ms after last call. Use for search inputs.</p>
+        <p>Throttle: execute at most once per N ms. Use for scroll/resize listeners.</p>
+        <p>Observer pattern: subscribe/publish. Decoupled event communication.</p>
+        <p>Deep clone: <code>structuredClone(obj)</code> — modern, native, handles dates and more.</p>
+        <p>Mixin: <code>Object.assign(Target.prototype, mixin)</code> — add methods without inheritance.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tc">string methods</span></p>
+      <div class="cb">
+        <div class="row">
+          <span class="pill">slice(s,e)</span><span class="pill">split(sep)</span><span class="pill">trim()</span><span class="pill">trimStart()</span><span class="pill">trimEnd()</span><span class="pill">includes(s)</span><span class="pill">startsWith(s)</span><span class="pill">endsWith(s)</span><span class="pill">indexOf(s)</span><span class="pill">replace(a,b)</span><span class="pill">replaceAll(a,b)</span><span class="pill">toUpperCase()</span><span class="pill">toLowerCase()</span><span class="pill">padStart(n,c)</span><span class="pill">padEnd(n,c)</span><span class="pill">repeat(n)</span><span class="pill">at(-1)</span><span class="pill">matchAll(regex)</span>
+        </div>
+        <p style="margin-top:8px">Strings are immutable — all methods return new strings.</p>
+        <p><code>at(-1)</code> — last character. Negative indexing.</p>
+        <p><code>String.raw`\n`</code> — raw string, backslashes not processed.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">regex basics</span></p>
+      <div class="cb">
+        <p><code>/pattern/flags</code> — literal. Flags: <code>g</code> (global), <code>i</code> (case insensitive), <code>m</code> (multiline), <code>s</code> (dot matches newline).</p>
+        <p><code>regex.test(str)</code> — returns boolean.</p>
+        <p><code>str.match(regex)</code> — returns matches array.</p>
+        <p><code>str.replace(/pattern/g, replacement)</code></p>
+        <p>Key patterns: <code>\d</code> digit, <code>\w</code> word char, <code>\s</code> whitespace, <code>^</code> start, <code>$</code> end, <code>+</code> one or more, <code>*</code> zero or more, <code>?</code> optional, <code>{n,m}</code> range.</p>
+        <p>Groups: <code>(pattern)</code> capturing, <code>(?:pattern)</code> non-capturing, <code>(?&lt;name&gt;pattern)</code> named.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

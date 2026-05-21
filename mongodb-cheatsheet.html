@@ -1,0 +1,469 @@
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    /* fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+ 
+    /* border radius */
+    --border-radius-sm:  4px;
+    --border-radius-md:  8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+ 
+    /* backgrounds */
+    --color-background-primary:   #ffffff;
+    --color-background-secondary: #f5f5f4;
+    --color-background-tertiary:  #f0efed;
+    --color-background-info:      #eff6ff;
+    --color-background-success:   #f0fdf4;
+    --color-background-warning:   #fffbeb;
+    --color-background-danger:    #fef2f2;
+ 
+    /* text */
+    --color-text-primary:   #111110;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary:  #9ca3af;
+    --color-text-info:      #1d4ed8;
+    --color-text-success:   #15803d;
+    --color-text-warning:   #b45309;
+    --color-text-danger:    #b91c1c;
+ 
+    /* borders */
+    --color-border-tertiary: rgba(0, 0, 0, 0.10);
+    --color-border-secondary: rgba(0, 0, 0, 0.20);
+    --color-border-primary:   rgba(0, 0, 0, 0.30);
+    --color-border-info:      #93c5fd;
+    --color-border-success:   #86efac;
+    --color-border-warning:   #fcd34d;
+    --color-border-danger:    #fca5a5;
+  }
+ 
+  /* optional dark mode — remove if you only want light */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary:   #1c1c1b;
+      --color-background-secondary: #242423;
+      --color-background-tertiary:  #2a2a29;
+      --color-background-info:      #1e3a5f;
+      --color-background-success:   #14351f;
+      --color-background-warning:   #3d2e08;
+      --color-background-danger:    #3d1212;
+ 
+      --color-text-primary:   #f5f5f4;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary:  #6b7280;
+      --color-text-info:      #93c5fd;
+      --color-text-success:   #86efac;
+      --color-text-warning:   #fcd34d;
+      --color-text-danger:    #fca5a5;
+ 
+      --color-border-tertiary:  rgba(255,255,255,0.10);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary:   rgba(255,255,255,0.28);
+    }
+  }
+ 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0 2rem}
+  .st{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 .75rem;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary)}
+  .sec{margin-bottom:2rem}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+  .ct{font-size:14px;font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .cb{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin:0}
+  .cb p{margin:3px 0}
+  code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+  .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--border-radius-md)}
+  .tb{background:#E6F1FB;color:#0C447C}
+  .tt{background:#E1F5EE;color:#085041}
+  .ta{background:#FAEEDA;color:#633806}
+  .tr{background:#FCEBEB;color:#791F1F}
+  .tp{background:#EEEDFE;color:#3C3489}
+  .tc{background:#FAECE7;color:#712B13}
+  .tg{background:#EAF3DE;color:#27500A}
+  .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .note{font-size:12px;color:var(--color-text-tertiary);margin-top:5px;font-style:italic}
+  .pill{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:20px;padding:2px 10px;color:var(--color-text-primary);display:inline-block}
+  .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">MongoDB cheat sheet covering documents, CRUD, queries, aggregation, Mongoose, indexing, and schema design</h2>
+
+<div class="sec">
+  <p class="st">1 · mental model — how mongodb thinks</p>
+  <div class="card">
+    <div class="cb">
+      <p>MongoDB is a document database. Data is stored as BSON documents (binary JSON) in collections. No tables, no rows, no fixed schema by default.</p>
+      <p style="margin-top:8px">Hierarchy: <code>Database → Collections → Documents</code>. A document is a JSON-like object. A collection is a group of documents (loosely like a SQL table). Documents in the same collection don't need to have the same fields.</p>
+      <p style="margin-top:8px">Every document gets a unique <code>_id</code> field automatically — an <code>ObjectId</code> by default. ObjectId encodes a timestamp, machine id, and random bytes — it's sortable by creation time.</p>
+      <p style="margin-top:8px">MongoDB is schema-flexible but that doesn't mean schemaless in practice. Use Mongoose (ODM) in Node to enforce structure, validations, and relationships at the application layer.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">2 · CRUD — native driver</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">insert</span></p>
+      <div class="cb">
+        <p><code>insertOne({ name: "Alice", age: 25 })</code> — insert one document. Returns <code>insertedId</code>.</p>
+        <p><code>insertMany([doc1, doc2])</code> — insert array. Returns <code>insertedIds</code>.</p>
+        <p>If <code>_id</code> is not provided, MongoDB generates an ObjectId automatically.</p>
+        <p>If <code>_id</code> already exists, <code>insertOne</code> throws a duplicate key error.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">find</span></p>
+      <div class="cb">
+        <p><code>findOne({ email: "a@b.com" })</code> — first matching document or null.</p>
+        <p><code>find({ age: { $gt: 18 } })</code> — returns a cursor. Call <code>.toArray()</code> or iterate.</p>
+        <p><code>find({}).sort({ name: 1 })</code> — 1 = ascending, -1 = descending.</p>
+        <p><code>find({}).limit(10).skip(20)</code> — pagination.</p>
+        <p><code>find({}, { projection: { name: 1, _id: 0 } })</code> — include/exclude fields. 1 = include, 0 = exclude. Can't mix include and exclude (except _id).</p>
+        <p><code>countDocuments(filter)</code> — count matching documents.</p>
+        <p><code>distinct("field", filter)</code> — unique values of a field.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">update</span></p>
+      <div class="cb">
+        <p><code>updateOne(filter, update)</code> — update first match.</p>
+        <p><code>updateMany(filter, update)</code> — update all matches.</p>
+        <p><code>replaceOne(filter, newDoc)</code> — replace entire document (keeps _id).</p>
+        <p>Always use update operators — don't pass raw object or it replaces the doc.</p>
+        <p style="margin-top:6px">Update operators:</p>
+        <p><code>$set: { field: val }</code> — set field value.</p>
+        <p><code>$unset: { field: "" }</code> — remove a field.</p>
+        <p><code>$inc: { count: 1 }</code> — increment by value.</p>
+        <p><code>$push: { tags: "new" }</code> — push to array.</p>
+        <p><code>$pull: { tags: "old" }</code> — remove from array by value.</p>
+        <p><code>$addToSet: { tags: "x" }</code> — push only if not already present.</p>
+        <p><code>$pop: { arr: 1 }</code> — remove last (1) or first (-1) element.</p>
+        <p><code>$rename: { oldName: "newName" }</code> — rename a field.</p>
+        <p><code>{ upsert: true }</code> option — insert if not found.</p>
+        <p><code>findOneAndUpdate(filter, update, { returnDocument: "after" })</code> — returns the document. Useful to get updated doc in one operation.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tr">delete</span></p>
+      <div class="cb">
+        <p><code>deleteOne(filter)</code> — delete first match.</p>
+        <p><code>deleteMany(filter)</code> — delete all matches.</p>
+        <p><code>deleteMany({})</code> — delete ALL documents in collection (dangerous).</p>
+        <p><code>findOneAndDelete(filter)</code> — delete and return the document.</p>
+        <p><code>drop()</code> — delete the entire collection including indexes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">3 · query operators</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">comparison</span></p>
+      <div class="cb">
+        <p><code>$eq</code> — equal (default, rarely written explicitly)</p>
+        <p><code>$ne</code> — not equal</p>
+        <p><code>$gt</code> / <code>$gte</code> — greater than / or equal</p>
+        <p><code>$lt</code> / <code>$lte</code> — less than / or equal</p>
+        <p><code>$in: [val1, val2]</code> — value is in array</p>
+        <p><code>$nin: [val1, val2]</code> — value is NOT in array</p>
+        <p>Example: <code>{ age: { $gte: 18, $lte: 65 } }</code></p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">logical</span></p>
+      <div class="cb">
+        <p><code>$and: [cond1, cond2]</code> — all conditions must match. Implicit when you use multiple fields.</p>
+        <p><code>$or: [cond1, cond2]</code> — at least one must match.</p>
+        <p><code>$nor: [cond1, cond2]</code> — none must match.</p>
+        <p><code>$not: { $gt: 5 }</code> — inverts the condition.</p>
+        <p>Example: <code>{ $or: [{ age: { $lt: 18 } }, { age: { $gt: 65 } }] }</code></p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">element &amp; evaluation</span></p>
+      <div class="cb">
+        <p><code>$exists: true/false</code> — field exists or not.</p>
+        <p><code>$type: "string"</code> — field is of specified BSON type.</p>
+        <p><code>$regex: /pattern/</code> — regex match on string field.</p>
+        <p><code>$expr: { $gt: ["$field1", "$field2"] }</code> — compare two fields in same document. Use aggregation expressions.</p>
+        <p><code>$where: "fn"</code> — JS expression. Avoid — slow and security risk.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">array operators</span></p>
+      <div class="cb">
+        <p><code>{ tags: "mongodb" }</code> — matches if array contains this value.</p>
+        <p><code>{ tags: { $all: ["a", "b"] } }</code> — array must contain all values.</p>
+        <p><code>{ tags: { $size: 3 } }</code> — array has exactly 3 elements.</p>
+        <p><code>$elemMatch: { score: { $gt: 80 } }</code> — at least one array element matches all conditions. Important when matching multiple conditions on the same element.</p>
+        <p>Without <code>$elemMatch</code>: <code>{ score: { $gt: 80 }, grade: "A" }</code> could match conditions across different array elements.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">4 · aggregation pipeline</p>
+  <div class="card">
+    <div class="cb">
+      <p>The aggregation pipeline transforms documents through a sequence of stages. Each stage takes documents in, outputs documents to the next stage. Extremely powerful — can join, group, reshape, compute, and filter.</p>
+      <p style="margin-top:6px"><code>db.collection.aggregate([stage1, stage2, ...])</code></p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">filtering &amp; shaping</span></p>
+      <div class="cb">
+        <p><code>$match</code> — filter documents. Same syntax as find queries. Put early in pipeline to reduce documents before expensive stages.</p>
+        <p><code>$project</code> — include/exclude/reshape fields. Can add computed fields. <code>{ fullName: { $concat: ["$first", " ", "$last"] } }</code></p>
+        <p><code>$limit</code> — keep only first N documents.</p>
+        <p><code>$skip</code> — skip N documents.</p>
+        <p><code>$sort: { field: 1 }</code> — sort documents.</p>
+        <p><code>$count: "total"</code> — output single document with count.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">grouping</span></p>
+      <div class="cb">
+        <p><code>$group: { _id: "$category", total: { $sum: "$price" } }</code> — group by field, compute accumulations.</p>
+        <p>Accumulators: <code>$sum</code>, <code>$avg</code>, <code>$min</code>, <code>$max</code>, <code>$count</code>, <code>$push</code> (array of values), <code>$addToSet</code> (unique array), <code>$first</code>, <code>$last</code>.</p>
+        <p><code>_id: null</code> — group ALL documents into one (compute grand totals).</p>
+        <p><code>_id: { year: { $year: "$date" }, month: { $month: "$date" } }</code> — group by multiple fields or expressions.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">joins &amp; arrays</span></p>
+      <div class="cb">
+        <p><code>$lookup</code> — left join from another collection:</p>
+        <p><code>{ from: "orders", localField: "_id", foreignField: "userId", as: "orders" }</code> — results in an array field.</p>
+        <p><code>$unwind: "$arrayField"</code> — deconstruct array — outputs one document per array element. Use after <code>$lookup</code> if you want flat documents instead of nested arrays.</p>
+        <p><code>$unwind: { path: "$arr", preserveNullAndEmpty: true }</code> — keep documents with missing/empty arrays.</p>
+        <p><code>$addFields</code> — add or overwrite fields without removing others (vs <code>$project</code>).</p>
+        <p><code>$replaceRoot: { newRoot: "$nested" }</code> — promote a nested document to the top level.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">aggregation expressions</span></p>
+      <div class="cb">
+        <p>String: <code>$concat</code>, <code>$toUpper</code>, <code>$toLower</code>, <code>$substr</code>, <code>$trim</code>, <code>$split</code></p>
+        <p>Math: <code>$add</code>, <code>$subtract</code>, <code>$multiply</code>, <code>$divide</code>, <code>$mod</code>, <code>$round</code>, <code>$abs</code></p>
+        <p>Date: <code>$year</code>, <code>$month</code>, <code>$dayOfMonth</code>, <code>$dateToString</code></p>
+        <p>Array: <code>$size</code>, <code>$slice</code>, <code>$arrayElemAt</code>, <code>$filter</code>, <code>$map</code>, <code>$reduce</code></p>
+        <p>Conditional: <code>$cond: { if, then, else }</code>, <code>$ifNull: [field, default]</code>, <code>$switch</code></p>
+        <p>Type: <code>$type</code>, <code>$toInt</code>, <code>$toString</code>, <code>$toDate</code>, <code>$convert</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">5 · mongoose (ODM)</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">schema &amp; model</span></p>
+      <div class="cb">
+        <p>Schema defines the structure and validation rules. Model is the compiled schema — your interface to the collection.</p>
+        <p><code>new Schema({ name: String, age: Number })</code> — shorthand types.</p>
+        <p>Full field definition: <code>{ type: String, required: true, unique: true, default: "active", trim: true, lowercase: true, minlength: 3, maxlength: 50, enum: ["a","b"], match: /regex/ }</code></p>
+        <p>Nested objects: just nest schema objects. Or use <code>new Schema({})</code> for subdocument with its own _id.</p>
+        <p>Array of strings: <code>[String]</code>. Array of subdocuments: <code>[new Schema({...})]</code>.</p>
+        <p>Ref (populate): <code>{ type: Schema.Types.ObjectId, ref: "User" }</code></p>
+        <p><code>mongoose.model("User", userSchema)</code> — model name = singular PascalCase. Mongoose pluralizes and lowercases to find the collection (<code>"users"</code>).</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">schema options &amp; virtuals</span></p>
+      <div class="cb">
+        <p><code>{ timestamps: true }</code> — auto-adds <code>createdAt</code> and <code>updatedAt</code> fields. Use this always.</p>
+        <p><code>{ versionKey: false }</code> — removes the <code>__v</code> field.</p>
+        <p>Virtuals — computed properties not stored in DB:</p>
+        <p><code>schema.virtual("fullName").get(function() { return this.first + " " + this.last })</code></p>
+        <p><code>{ toJSON: { virtuals: true } }</code> — include virtuals when converting to JSON (e.g. <code>res.json(doc)</code>).</p>
+        <p>Transform: <code>{ toJSON: { transform(doc, ret) { delete ret.__v; ret.id = ret._id; delete ret._id } } }</code> — clean up output.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">mongoose CRUD</span></p>
+      <div class="cb">
+        <p><code>new User(data)</code> then <code>.save()</code> — create and save. Runs validators.</p>
+        <p><code>User.create(data)</code> — shorthand for new + save.</p>
+        <p><code>User.find(filter)</code> — returns array of Mongoose documents.</p>
+        <p><code>User.findById(id)</code> — shorthand for <code>findOne({ _id: id })</code>.</p>
+        <p><code>User.findByIdAndUpdate(id, update, { new: true, runValidators: true })</code> — <code>new: true</code> returns updated doc. <code>runValidators</code> applies schema validation to update.</p>
+        <p><code>User.findByIdAndDelete(id)</code></p>
+        <p><code>User.findOneAndUpdate(filter, update, options)</code></p>
+        <p><code>User.updateMany(filter, update)</code></p>
+        <p><code>User.deleteMany(filter)</code></p>
+        <p><code>User.countDocuments(filter)</code></p>
+        <p>Query chaining: <code>User.find().sort().limit().select().lean()</code></p>
+        <p><code>.lean()</code> — returns plain JS objects instead of Mongoose documents. Much faster for read-only operations. No <code>.save()</code>, no virtuals, no getters.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">middleware (hooks)</span></p>
+      <div class="cb">
+        <p>Run functions before or after operations. Defined on schema before compiling to model.</p>
+        <p><code>schema.pre("save", async function() { ... })</code> — before saving. <code>this</code> = document. Use for hashing passwords.</p>
+        <p><code>schema.post("save", function(doc) { ... })</code> — after saving.</p>
+        <p><code>schema.pre("findOneAndUpdate", function() { ... })</code> — <code>this</code> = query, not document. Use <code>this.getFilter()</code>, <code>this.getUpdate()</code>.</p>
+        <p>Document middleware: <code>save</code>, <code>validate</code>, <code>remove</code>, <code>init</code>.</p>
+        <p>Query middleware: <code>find</code>, <code>findOne</code>, <code>updateOne</code>, <code>deleteOne</code>, etc.</p>
+        <p>Aggregate middleware: <code>aggregate</code>.</p>
+        <p class="note">findByIdAndUpdate bypasses document middleware — validators and pre-save hooks don't run unless you pass <code>runValidators: true</code> and use query middleware.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tg">populate</span></p>
+      <div class="cb">
+        <p><code>User.findById(id).populate("posts")</code> — replaces ObjectId reference with actual document.</p>
+        <p>Select specific fields: <code>.populate("posts", "title createdAt")</code></p>
+        <p>Nested populate: <code>.populate({ path: "posts", populate: { path: "comments" } })</code></p>
+        <p>Multiple fields: <code>.populate("author").populate("category")</code></p>
+        <p class="note">Populate is multiple DB queries under the hood. For complex cases, <code>$lookup</code> in an aggregation pipeline is more efficient.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tc">instance &amp; static methods</span></p>
+      <div class="cb">
+        <p>Instance method — called on a document instance:</p>
+        <p><code>schema.methods.comparePassword = async function(candidate) { return bcrypt.compare(candidate, this.password) }</code></p>
+        <p>Static method — called on the Model:</p>
+        <p><code>schema.statics.findByEmail = function(email) { return this.findOne({ email }) }</code></p>
+        <p>Query helper — chain on queries:</p>
+        <p><code>schema.query.byStatus = function(status) { return this.where({ status }) }</code> then <code>User.find().byStatus("active")</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">6 · indexing</p>
+  <div class="card">
+    <div class="cb">
+      <p>Indexes make queries fast. Without an index, MongoDB scans every document (collection scan). With an index, it jumps directly to matching documents.</p>
+      <p style="margin-top:8px"><code>db.collection.createIndex({ field: 1 })</code> — single field index. 1 = ascending, -1 = descending.</p>
+      <p><code>createIndex({ field1: 1, field2: -1 })</code> — compound index. Order matters — matches queries that filter/sort by field1, or field1+field2. Not field2 alone.</p>
+      <p><code>createIndex({ field: 1 }, { unique: true })</code> — unique constraint.</p>
+      <p><code>createIndex({ field: 1 }, { sparse: true })</code> — only index documents where field exists.</p>
+      <p><code>createIndex({ field: 1 }, { expireAfterSeconds: 3600 })</code> — TTL index. Auto-deletes documents after time. Field must be a Date.</p>
+      <p><code>createIndex({ title: "text", body: "text" })</code> — text index. Enables <code>$text</code> search.</p>
+      <p><code>createIndex({ location: "2dsphere" })</code> — geospatial index.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <p class="ct"><span class="tag ta">indexing strategy</span></p>
+    <div class="cb">
+      <p>Index fields you query and sort by most often. Don't index everything — indexes slow down writes and take memory.</p>
+      <p><code>explain("executionStats")</code> — see if a query uses an index. Look for <code>IXSCAN</code> (good) vs <code>COLLSCAN</code> (bad).</p>
+      <p>ESR rule for compound indexes: Equality first, Sort second, Range last. Fields used with equality conditions should come first in the index.</p>
+      <p>Covered query — all queried and projected fields are in the index. MongoDB answers from index alone without touching documents. Fastest possible query.</p>
+      <p>In Mongoose, define indexes in schema: <code>{ email: { type: String, index: true, unique: true } }</code> or <code>schema.index({ field1: 1, field2: -1 })</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">7 · schema design patterns</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">embedding vs referencing</span></p>
+      <div class="cb">
+        <p>Embed when: data is always accessed together, child data belongs exclusively to parent, document won't exceed 16MB limit, array won't grow unbounded.</p>
+        <p>Reference when: data is shared across documents, child data grows unboundedly (comments on viral post), you need to query child independently.</p>
+        <p>Example — embed: user's address inside user document. Reference: user's orders in a separate orders collection.</p>
+        <p>Hybrid: embed a summary, reference the full object. E.g. store last 10 comments embedded, rest in separate collection.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">common patterns</span></p>
+      <div class="cb">
+        <p>Bucket pattern — group time-series data into buckets (e.g. one document per hour of sensor readings). Reduces document count, improves aggregation.</p>
+        <p>Outlier pattern — store typical case efficiently, use a flag to handle rare large cases differently.</p>
+        <p>Computed pattern — pre-compute and store aggregated values (e.g. average rating) that would be expensive to compute every request. Update on write.</p>
+        <p>Attribute pattern — for documents with many similar fields that vary (product attributes). Store as array of key-value pairs instead of many sparse fields. Easier to index.</p>
+        <p>Subset pattern — store hot data (recent 10 orders) in main document, rest in a separate collection.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">relationships</span></p>
+      <div class="cb">
+        <p>One-to-one — embed the related document or reference by ID.</p>
+        <p>One-to-many (few) — embed array of documents directly.</p>
+        <p>One-to-many (many/unbounded) — reference from child back to parent (<code>userId</code> on each order). Don't embed.</p>
+        <p>Many-to-many — two collections, each stores array of IDs referencing the other. Or a join collection if relationship has its own data.</p>
+        <p>The key question: how is this data accessed? Optimize schema around your access patterns, not your data relationships.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">transactions</span></p>
+      <div class="cb">
+        <p>MongoDB supports multi-document ACID transactions since v4.0 (replica sets) and v4.2 (sharded clusters).</p>
+        <p><code>session = await client.startSession()</code></p>
+        <p><code>session.withTransaction(async () => { ... })</code> — all operations in the callback are atomic. Auto-retries on transient errors.</p>
+        <p>Pass <code>{ session }</code> to every operation inside the transaction.</p>
+        <p class="note">Transactions have performance overhead. For single-document operations, MongoDB is already atomic — no transaction needed. Design schema to minimize cross-document transactions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">8 · connection &amp; configuration</p>
+  <div class="card">
+    <div class="cb">
+      <p>Mongoose connection: <code>mongoose.connect(MONGO_URI, { dbName: "myapp" })</code></p>
+      <p>Connection string formats: local <code>mongodb://localhost:27017/dbname</code>, Atlas <code>mongodb+srv://user:pass@cluster.mongodb.net/dbname</code>.</p>
+      <p style="margin-top:8px">Connection events: <code>mongoose.connection.on("connected", fn)</code>, <code>"error"</code>, <code>"disconnected"</code>.</p>
+      <p>Connection pooling: Mongoose maintains a pool of connections. Default pool size = 5. Increase with <code>{ maxPoolSize: 10 }</code> for high-load apps.</p>
+      <p>Graceful shutdown: <code>mongoose.connection.close()</code> on SIGTERM. Close connection before process exits.</p>
+      <p style="margin-top:8px"><code>mongoose.set("debug", true)</code> — logs all Mongoose operations to console. Useful in development to see generated queries.</p>
+      <p><code>mongoose.set("strict", true)</code> — default. Fields not in schema are ignored on save. Set to <code>false</code> to allow extra fields (not recommended).</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">9 · interview gotchas</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tr">common traps</span></p>
+      <div class="cb">
+        <p>Mongoose <code>findByIdAndUpdate</code> skips <code>pre("save")</code> hooks and validators by default. Pass <code>{ runValidators: true }</code> and write query middleware separately.</p>
+        <p>Updating without operators replaces the document. Always use <code>$set</code>.</p>
+        <p><code>$push</code> allows duplicates. Use <code>$addToSet</code> for unique arrays.</p>
+        <p><code>Model.find()</code> returns Mongoose documents (heavy). Use <code>.lean()</code> for plain objects when you don't need document methods.</p>
+        <p><code>ObjectId</code> is not a string — compare with <code>.equals()</code> or <code>toString()</code> in JS. Mongoose handles this in queries but not in JS comparisons.</p>
+        <p>16MB document limit — embedding unbounded arrays (all comments, all messages) will eventually break.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tg">things to know cold</span></p>
+      <div class="cb">
+        <p>MongoDB is horizontally scalable via sharding — distributes data across multiple machines using a shard key.</p>
+        <p>Replica sets — one primary + multiple secondaries. Primary handles writes. Secondaries replicate and handle reads. Automatic failover if primary goes down.</p>
+        <p>Atlas — MongoDB's managed cloud service. Handles replica sets, backups, scaling automatically.</p>
+        <p>BSON types beyond JSON: <code>ObjectId</code>, <code>Date</code>, <code>Binary</code>, <code>Decimal128</code>, <code>Int32/Int64</code>, <code>RegExp</code>.</p>
+        <p>Aggregation vs find: for simple queries use find. For grouping, joining, computing, reshaping — use aggregation.</p>
+        <p><code>$text</code> search requires a text index. For production full-text search, use Atlas Search (built on Lucene) or Elasticsearch.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

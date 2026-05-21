@@ -1,0 +1,525 @@
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    /* fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+ 
+    /* border radius */
+    --border-radius-sm:  4px;
+    --border-radius-md:  8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+ 
+    /* backgrounds */
+    --color-background-primary:   #ffffff;
+    --color-background-secondary: #f5f5f4;
+    --color-background-tertiary:  #f0efed;
+    --color-background-info:      #eff6ff;
+    --color-background-success:   #f0fdf4;
+    --color-background-warning:   #fffbeb;
+    --color-background-danger:    #fef2f2;
+ 
+    /* text */
+    --color-text-primary:   #111110;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary:  #9ca3af;
+    --color-text-info:      #1d4ed8;
+    --color-text-success:   #15803d;
+    --color-text-warning:   #b45309;
+    --color-text-danger:    #b91c1c;
+ 
+    /* borders */
+    --color-border-tertiary: rgba(0, 0, 0, 0.10);
+    --color-border-secondary: rgba(0, 0, 0, 0.20);
+    --color-border-primary:   rgba(0, 0, 0, 0.30);
+    --color-border-info:      #93c5fd;
+    --color-border-success:   #86efac;
+    --color-border-warning:   #fcd34d;
+    --color-border-danger:    #fca5a5;
+  }
+ 
+  /* optional dark mode — remove if you only want light */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary:   #1c1c1b;
+      --color-background-secondary: #242423;
+      --color-background-tertiary:  #2a2a29;
+      --color-background-info:      #1e3a5f;
+      --color-background-success:   #14351f;
+      --color-background-warning:   #3d2e08;
+      --color-background-danger:    #3d1212;
+ 
+      --color-text-primary:   #f5f5f4;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary:  #6b7280;
+      --color-text-info:      #93c5fd;
+      --color-text-success:   #86efac;
+      --color-text-warning:   #fcd34d;
+      --color-text-danger:    #fca5a5;
+ 
+      --color-border-tertiary:  rgba(255,255,255,0.10);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary:   rgba(255,255,255,0.28);
+    }
+  }
+ 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap{font-family:var(--font-sans);color:var(--color-text-primary);padding:1rem 0 2rem}
+  .st{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 .75rem;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary)}
+  .sec{margin-bottom:2rem}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+  .ct{font-size:14px;font-weight:500;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .cb{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin:0}
+  .cb p{margin:3px 0}
+  code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+  .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--border-radius-md)}
+  .tb{background:#E6F1FB;color:#0C447C}
+  .tt{background:#E1F5EE;color:#085041}
+  .ta{background:#FAEEDA;color:#633806}
+  .tr{background:#FCEBEB;color:#791F1F}
+  .tp{background:#EEEDFE;color:#3C3489}
+  .tc{background:#FAECE7;color:#712B13}
+  .tg{background:#EAF3DE;color:#27500A}
+  .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .note{font-size:12px;color:var(--color-text-tertiary);margin-top:5px;font-style:italic}
+  .pill{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);border:.5px solid var(--color-border-tertiary);border-radius:20px;padding:2px 10px;color:var(--color-text-primary);display:inline-block}
+  .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Node.js cheat sheet covering the runtime, modules, file system, HTTP, Express, streams, and common interview patterns</h2>
+
+<div class="sec">
+  <p class="st">1 · what node actually is</p>
+  <div class="card">
+    <div class="cb">
+      <p>Node.js is a JavaScript runtime built on Chrome's V8 engine. It lets you run JS outside the browser — on a server, your machine, scripts, etc.</p>
+      <p style="margin-top:8px">Key characteristics: single-threaded, non-blocking I/O, event-driven. It doesn't wait for disk reads or network calls — it registers a callback and moves on. This makes it very efficient for I/O-heavy tasks (APIs, file servers, real-time apps) but not great for CPU-heavy tasks (image processing, ML inference) which block the thread.</p>
+      <p style="margin-top:8px">The event loop in Node works the same way as in the browser but has extra phases: timers → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close callbacks. <code>process.nextTick()</code> fires before any phase transition — highest priority after current operation.</p>
+      <p><code>setImmediate(fn)</code> — fires in the check phase, after I/O. <code>setTimeout(fn, 0)</code> — fires in timers phase. In I/O context, <code>setImmediate</code> always fires before <code>setTimeout(fn, 0)</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">2 · module systems</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">CommonJS (CJS)</span></p>
+      <div class="cb">
+        <p>Default in Node. Files use <code>.js</code> or <code>.cjs</code>.</p>
+        <p><code>require("module")</code> — import. Synchronous. Cached after first load.</p>
+        <p><code>module.exports = value</code> — export a single value.</p>
+        <p><code>exports.name = value</code> — shorthand. <code>exports</code> is a reference to <code>module.exports</code>. Don't reassign <code>exports</code> directly — breaks the reference.</p>
+        <p><code>__dirname</code> — absolute path to current file's directory.</p>
+        <p><code>__filename</code> — absolute path to current file.</p>
+        <p>Modules are wrapped in a function: <code>(function(exports, require, module, __filename, __dirname) { ... })</code> — that's why these variables exist.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">ES Modules (ESM)</span></p>
+      <div class="cb">
+        <p>Modern standard. Use <code>.mjs</code> extension or set <code>"type": "module"</code> in <code>package.json</code>.</p>
+        <p><code>import fs from "fs"</code> — default import.</p>
+        <p><code>import { readFile } from "fs/promises"</code> — named import.</p>
+        <p><code>export default fn</code> / <code>export const name = val</code></p>
+        <p>Top-level <code>await</code> is supported in ESM.</p>
+        <p>No <code>__dirname</code> / <code>__filename</code> in ESM. Workaround: <code>import.meta.url</code> then use <code>fileURLToPath</code> + <code>path.dirname</code>.</p>
+        <p class="note">CJS and ESM don't mix easily. Most modern projects use ESM. Express and many packages still default to CJS.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">3 · core built-in modules</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">fs — file system</span></p>
+      <div class="cb">
+        <p><code>fs.readFile(path, "utf8", callback)</code> — async read. Callback-based.</p>
+        <p><code>fs.promises.readFile(path, "utf8")</code> — promise-based. Prefer this.</p>
+        <p><code>fs.readFileSync(path, "utf8")</code> — sync. Blocks the event loop. Use only in startup/scripts.</p>
+        <p><code>fs.writeFile(path, data, callback)</code> — write (creates or overwrites).</p>
+        <p><code>fs.appendFile(path, data)</code> — append to file.</p>
+        <p><code>fs.unlink(path)</code> — delete file.</p>
+        <p><code>fs.mkdir(path, { recursive: true })</code> — create directory. <code>recursive</code> creates parents.</p>
+        <p><code>fs.readdir(path)</code> — list directory contents.</p>
+        <p><code>fs.stat(path)</code> — file metadata (size, modified time, isFile, isDirectory).</p>
+        <p><code>fs.rename(oldPath, newPath)</code> — move/rename.</p>
+        <p><code>fs.watch(path, callback)</code> — watch for changes.</p>
+        <p><code>fs.createReadStream(path)</code> / <code>fs.createWriteStream(path)</code> — stream large files.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">path</span></p>
+      <div class="cb">
+        <p><code>path.join("/users", "name", "file.txt")</code> — join segments with OS separator. Handles double slashes, dots.</p>
+        <p><code>path.resolve("./file.txt")</code> — absolute path from cwd.</p>
+        <p><code>path.basename("/users/file.txt")</code> → <code>"file.txt"</code></p>
+        <p><code>path.dirname("/users/file.txt")</code> → <code>"/users"</code></p>
+        <p><code>path.extname("file.txt")</code> → <code>".txt"</code></p>
+        <p><code>path.parse("/users/file.txt")</code> → <code>{ root, dir, base, ext, name }</code></p>
+        <p><code>path.sep</code> — OS separator (<code>/</code> or <code>\</code>).</p>
+        <p class="note">Always use <code>path.join</code> for file paths — never string concatenation. Handles OS differences.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">os</span></p>
+      <div class="cb">
+        <p><code>os.platform()</code> — <code>"linux"</code>, <code>"darwin"</code>, <code>"win32"</code></p>
+        <p><code>os.cpus()</code> — array of CPU info. <code>os.cpus().length</code> for core count.</p>
+        <p><code>os.totalmem()</code> / <code>os.freemem()</code> — memory in bytes.</p>
+        <p><code>os.homedir()</code> — user's home directory.</p>
+        <p><code>os.tmpdir()</code> — temp directory.</p>
+        <p><code>os.hostname()</code> — machine hostname.</p>
+        <p><code>os.EOL</code> — line ending (<code>\n</code> or <code>\r\n</code>).</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">events</span></p>
+      <div class="cb">
+        <p><code>EventEmitter</code> — base class for all Node event-driven objects (streams, HTTP server, etc.).</p>
+        <p><code>emitter.on(event, listener)</code> — subscribe. Alias: <code>addListener</code>.</p>
+        <p><code>emitter.once(event, listener)</code> — subscribe for one event only.</p>
+        <p><code>emitter.emit(event, ...args)</code> — fire event synchronously.</p>
+        <p><code>emitter.off(event, listener)</code> — unsubscribe. Alias: <code>removeListener</code>.</p>
+        <p><code>emitter.removeAllListeners(event)</code></p>
+        <p><code>emitter.listeners(event)</code> — array of listeners.</p>
+        <p>Extend EventEmitter: <code>class MyClass extends EventEmitter {}</code> — your class gets all emitter methods.</p>
+        <p class="note">Default max listeners = 10. Increase with <code>emitter.setMaxListeners(n)</code> or you'll get a warning.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tg">http / https</span></p>
+      <div class="cb">
+        <p><code>http.createServer((req, res) => { ... })</code> — raw HTTP server. Most projects use Express instead.</p>
+        <p><code>req.method</code>, <code>req.url</code>, <code>req.headers</code> — request info.</p>
+        <p>Read body: <code>req</code> is a stream. Listen to <code>data</code> and <code>end</code> events, or use <code>async...for await (const chunk of req)</code>.</p>
+        <p><code>res.writeHead(statusCode, headers)</code> — set status and headers.</p>
+        <p><code>res.setHeader(name, value)</code></p>
+        <p><code>res.write(data)</code> — send partial response.</p>
+        <p><code>res.end(data)</code> — send final response and close connection.</p>
+        <p><code>server.listen(port, callback)</code> — start listening.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tc">other useful modules</span></p>
+      <div class="cb">
+        <p><code>crypto</code> — hashing, encryption. <code>crypto.createHash("sha256").update(data).digest("hex")</code></p>
+        <p><code>url</code> — <code>new URL(urlString)</code> parses URLs. Access <code>.pathname</code>, <code>.searchParams</code>, etc.</p>
+        <p><code>querystring</code> / <code>URLSearchParams</code> — parse query strings.</p>
+        <p><code>util.promisify(fn)</code> — convert callback-based function to promise-based.</p>
+        <p><code>util.inspect(obj)</code> — deep-print object for debugging.</p>
+        <p><code>child_process.exec(cmd, cb)</code> — run shell command. <code>spawn</code> for streaming output.</p>
+        <p><code>worker_threads</code> — true multi-threading for CPU work.</p>
+        <p><code>cluster</code> — fork multiple processes sharing a port. Old way to use multiple cores.</p>
+        <p><code>buffer</code> — binary data. <code>Buffer.from("hello")</code>, <code>Buffer.alloc(size)</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">4 · streams</p>
+  <div class="card">
+    <div class="cb">
+      <p>Streams handle data in chunks rather than loading it all in memory. Essential for large files, real-time data, HTTP responses.</p>
+      <p style="margin-top:8px">4 types: Readable (source), Writable (destination), Duplex (both), Transform (duplex that modifies data).</p>
+      <p style="margin-top:8px">Readable events: <code>data</code> (chunk arrives), <code>end</code> (no more data), <code>error</code>.</p>
+      <p>Writable methods: <code>write(chunk)</code>, <code>end()</code>. Events: <code>drain</code> (can write again), <code>finish</code>, <code>error</code>.</p>
+      <p style="margin-top:8px"><code>readable.pipe(writable)</code> — connect streams. Handles backpressure automatically. E.g. <code>fs.createReadStream(file).pipe(res)</code> — stream file to HTTP response.</p>
+      <p><code>pipeline(stream1, stream2, ..., callback)</code> from <code>stream</code> module — like pipe but properly handles errors and cleanup. Use this over raw <code>.pipe()</code>.</p>
+      <p style="margin-top:8px">Backpressure: when writable is slower than readable, writable buffers data. <code>write()</code> returns false when buffer full — pause readable until <code>drain</code> event.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">5 · process &amp; environment</p>
+  <div class="card">
+    <div class="cb">
+      <p><code>process.env</code> — environment variables. <code>process.env.PORT</code>, <code>process.env.NODE_ENV</code>.</p>
+      <p><code>process.argv</code> — command-line arguments array. <code>[0]</code> = node path, <code>[1]</code> = script path, <code>[2+]</code> = your args.</p>
+      <p><code>process.cwd()</code> — current working directory (where you ran node from).</p>
+      <p><code>process.exit(0)</code> — exit cleanly. Non-zero = error.</p>
+      <p><code>process.stdout.write()</code> / <code>process.stderr.write()</code> — write to stdout/stderr directly.</p>
+      <p><code>process.on("uncaughtException", handler)</code> — last resort error handler. Log and exit — don't try to continue.</p>
+      <p><code>process.on("unhandledRejection", handler)</code> — unhandled promise rejections.</p>
+      <p><code>process.on("SIGTERM", handler)</code> / <code>process.on("SIGINT", handler)</code> — graceful shutdown signals.</p>
+      <p><code>process.memoryUsage()</code> — heap and RSS memory stats.</p>
+      <p><code>process.hrtime.bigint()</code> — high-resolution timer for performance measurement.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">6 · npm &amp; package.json</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">package.json essentials</span></p>
+      <div class="cb">
+        <p><code>name</code>, <code>version</code>, <code>description</code>, <code>main</code> (entry point), <code>type</code> ("module" for ESM).</p>
+        <p><code>scripts</code> — run with <code>npm run scriptname</code>. Special: <code>start</code>, <code>test</code>, <code>build</code> don't need <code>run</code>.</p>
+        <p><code>dependencies</code> — needed in production. Install: <code>npm install pkg</code>.</p>
+        <p><code>devDependencies</code> — needed only in development (linting, testing, build tools). Install: <code>npm install pkg --save-dev</code>.</p>
+        <p><code>engines</code> — specify required Node version. <code>"engines": { "node": ">=18" }</code>.</p>
+        <p><code>private: true</code> — prevent accidental npm publish.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">npm commands</span></p>
+      <div class="cb">
+        <p><code>npm init -y</code> — create package.json with defaults.</p>
+        <p><code>npm install</code> — install all dependencies from package.json.</p>
+        <p><code>npm install pkg@version</code> — specific version.</p>
+        <p><code>npm uninstall pkg</code></p>
+        <p><code>npm update</code> — update packages within version range.</p>
+        <p><code>npm outdated</code> — show outdated packages.</p>
+        <p><code>npm list</code> — show installed packages.</p>
+        <p><code>npm run script</code> — run a script.</p>
+        <p><code>npx pkg</code> — run package without installing globally.</p>
+        <p><code>npm audit</code> — check for security vulnerabilities.</p>
+        <p><code>package-lock.json</code> — exact dependency tree. Commit this. Never edit manually.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">semver</span></p>
+      <div class="cb">
+        <p>Version format: <code>MAJOR.MINOR.PATCH</code> — e.g. <code>2.4.1</code>.</p>
+        <p>MAJOR — breaking changes. MINOR — new features, backward compatible. PATCH — bug fixes.</p>
+        <p><code>^2.4.1</code> — allows MINOR and PATCH updates (2.x.x). Most common.</p>
+        <p><code>~2.4.1</code> — allows only PATCH updates (2.4.x).</p>
+        <p><code>2.4.1</code> — exact version only.</p>
+        <p><code>*</code> or <code>latest</code> — any version.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">7 · express.js</p>
+  <div class="card">
+    <div class="cb">
+      <p>Express is a minimal web framework for Node. Handles routing, middleware, request/response abstraction.</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">routing</span></p>
+      <div class="cb">
+        <p><code>app.get(path, handler)</code> / <code>.post</code> / <code>.put</code> / <code>.patch</code> / <code>.delete</code></p>
+        <p><code>app.all(path, handler)</code> — all HTTP methods.</p>
+        <p><code>app.use(path, handler)</code> — match any method, path prefix.</p>
+        <p>Route params: <code>/users/:id</code> — access via <code>req.params.id</code>.</p>
+        <p>Optional param: <code>/users/:id?</code></p>
+        <p>Wildcard: <code>/files/*</code> — access via <code>req.params[0]</code>.</p>
+        <p>Query string: <code>/search?q=hello</code> — access via <code>req.query.q</code>.</p>
+        <p>Router: <code>express.Router()</code> — modular routing. Mount with <code>app.use("/api", router)</code>.</p>
+        <p>Route chaining: <code>app.route("/users").get(fn).post(fn)</code></p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">middleware</span></p>
+      <div class="cb">
+        <p>Middleware = function with signature <code>(req, res, next)</code>. Runs in order. Must call <code>next()</code> to pass control or <code>res.send()</code> to respond.</p>
+        <p>Types: application-level (<code>app.use(fn)</code>), router-level (<code>router.use(fn)</code>), error-handling (<code>(err, req, res, next)</code>), built-in, third-party.</p>
+        <p style="margin-top:6px">Built-in middleware:</p>
+        <p><code>express.json()</code> — parse JSON request body. Populates <code>req.body</code>.</p>
+        <p><code>express.urlencoded({ extended: true })</code> — parse form data.</p>
+        <p><code>express.static("public")</code> — serve static files from a directory.</p>
+        <p style="margin-top:6px">Common third-party: <code>cors</code>, <code>helmet</code>, <code>morgan</code> (logging), <code>compression</code>, <code>cookie-parser</code>, <code>multer</code> (file uploads).</p>
+        <p>Error middleware — 4 params, must be registered last: <code>app.use((err, req, res, next) => { res.status(500).json({ error: err.message }) })</code></p>
+        <p>Pass error to error handler: <code>next(err)</code>. Skip to next route: <code>next("route")</code>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">req &amp; res</span></p>
+      <div class="cb">
+        <p><code>req.body</code> — parsed request body (needs middleware).</p>
+        <p><code>req.params</code> — route params.</p>
+        <p><code>req.query</code> — query string params.</p>
+        <p><code>req.headers</code> — request headers.</p>
+        <p><code>req.cookies</code> — cookies (needs cookie-parser).</p>
+        <p><code>req.ip</code> — client IP.</p>
+        <p><code>req.method</code> — HTTP method.</p>
+        <p><code>req.path</code> / <code>req.url</code> / <code>req.originalUrl</code></p>
+        <p style="margin-top:6px"><code>res.status(code)</code> — set status. Chainable.</p>
+        <p><code>res.json(obj)</code> — send JSON. Sets Content-Type automatically.</p>
+        <p><code>res.send(data)</code> — send string/buffer/object.</p>
+        <p><code>res.redirect(url)</code> / <code>res.redirect(301, url)</code></p>
+        <p><code>res.sendFile(path)</code> — send a file.</p>
+        <p><code>res.setHeader(name, val)</code> / <code>res.cookie(name, val, opts)</code></p>
+        <p><code>res.locals</code> — object to pass data between middleware in a request cycle.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">express patterns</span></p>
+      <div class="cb">
+        <p>Controller pattern: route handlers in separate files. Route files just call controllers.</p>
+        <p>Async error handling: Express doesn't catch async errors automatically. Either wrap handlers: <code>const asyncHandler = fn => (req, res, next) => fn(req, res, next).catch(next)</code>, or use <code>express-async-errors</code> package.</p>
+        <p>Environment config: <code>app.set("trust proxy", 1)</code> when behind reverse proxy (Nginx) to get real IP.</p>
+        <p>Port: <code>const PORT = process.env.PORT || 3000</code></p>
+        <p>Graceful shutdown: listen for <code>SIGTERM</code>, stop accepting new connections, finish current requests, then exit.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">8 · authentication patterns</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tb">JWT</span></p>
+      <div class="cb">
+        <p>JSON Web Token — stateless auth. Token has 3 parts: header.payload.signature. Signed with a secret.</p>
+        <p><code>jwt.sign(payload, secret, { expiresIn: "7d" })</code> — create token.</p>
+        <p><code>jwt.verify(token, secret)</code> — verify and decode. Throws if invalid/expired.</p>
+        <p>Send in Authorization header: <code>Bearer &lt;token&gt;</code>. Read with: <code>req.headers.authorization?.split(" ")[1]</code>.</p>
+        <p>Access token (short-lived, ~15min) + Refresh token (long-lived, ~7d) pattern — refresh token stored in httpOnly cookie, access token in memory.</p>
+        <p class="note">JWT payload is base64 encoded, not encrypted — don't put sensitive data in it. Anyone can decode it.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">passwords</span></p>
+      <div class="cb">
+        <p>Never store plain text passwords. Use bcrypt.</p>
+        <p><code>bcrypt.hash(password, saltRounds)</code> — hash password. <code>saltRounds</code> = 10-12 for most apps.</p>
+        <p><code>bcrypt.compare(plainPassword, hash)</code> — verify. Returns boolean.</p>
+        <p>Salt is automatically embedded in the hash — no need to store separately.</p>
+        <p>Higher salt rounds = more secure but slower. 10 rounds ≈ ~100ms which is fine.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">auth middleware</span></p>
+      <div class="cb">
+        <p>Protect routes with middleware that verifies the token before the handler runs.</p>
+        <p>Pattern: extract token → verify → attach user to <code>req.user</code> → call <code>next()</code>. If invalid: <code>res.status(401).json({ error: "Unauthorized" })</code>.</p>
+        <p>Role-based: after auth middleware, check <code>req.user.role</code> in another middleware. Return 403 if insufficient.</p>
+        <p><code>httpOnly</code> cookie — not accessible by JS. Prevents XSS token theft. Use for refresh tokens.</p>
+        <p><code>SameSite: "strict"</code> / <code>"lax"</code> cookie — prevents CSRF attacks.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tp">sessions</span></p>
+      <div class="cb">
+        <p>Alternative to JWT. Server stores session data, client gets a session ID cookie.</p>
+        <p><code>express-session</code> — session middleware. Store in memory (dev only), Redis, or DB for production.</p>
+        <p><code>req.session.userId = user._id</code> — set session data.</p>
+        <p><code>req.session.destroy()</code> — logout.</p>
+        <p>Sessions are stateful — need a shared store if running multiple Node instances. JWT is stateless — scales easily.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">9 · error handling &amp; validation</p>
+  <div class="card">
+    <div class="cb">
+      <p>Create a custom <code>AppError</code> class extending <code>Error</code> with a <code>statusCode</code> property. Throw these throughout the app. The error middleware reads the status code and sends appropriate response.</p>
+      <p style="margin-top:8px">Operational errors (bad input, not found, unauthorized) vs programmer errors (bugs, unhandled edge cases). Operational errors → send to client. Programmer errors → log, restart process.</p>
+      <p style="margin-top:8px">Validation: use <code>zod</code> or <code>joi</code> to validate request body before it hits your logic. Define schema, parse/validate, get typed safe data or throw validation error.</p>
+      <p><code>zod</code> example: <code>const schema = z.object({ email: z.string().email(), age: z.number().min(18) }); const data = schema.parse(req.body)</code> — throws if invalid.</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">10 · performance &amp; best practices</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tg">performance</span></p>
+      <div class="cb">
+        <p>Never block the event loop — no <code>fs.readFileSync</code> in request handlers, no heavy CPU work.</p>
+        <p>For CPU-intensive work: use <code>worker_threads</code> or offload to a separate service.</p>
+        <p>Use <code>cluster</code> module or PM2 to run multiple processes across CPU cores.</p>
+        <p>Enable <code>compression</code> middleware — gzip responses.</p>
+        <p>Use connection pooling in DB clients — don't create new connection per request.</p>
+        <p>Cache frequently accessed data in Redis. Avoid redundant DB queries.</p>
+        <p>Stream large responses instead of loading into memory.</p>
+        <p><code>--max-old-space-size=512</code> — set heap limit when running Node.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tr">security essentials</span></p>
+      <div class="cb">
+        <p><code>helmet</code> — sets security headers (X-Frame-Options, CSP, etc.). Always use.</p>
+        <p><code>cors</code> — configure allowed origins. Don't use <code>origin: "*"</code> in production.</p>
+        <p>Rate limiting: <code>express-rate-limit</code> — limit requests per IP.</p>
+        <p>Input sanitization — strip/escape HTML from user input. Prevent XSS.</p>
+        <p>Parameterized queries or ORM — never string-interpolate user input into SQL/NoSQL queries. Prevent injection.</p>
+        <p>Don't expose stack traces in production error responses.</p>
+        <p><code>NODE_ENV=production</code> — Express disables detailed error messages in production mode.</p>
+        <p><code>.env</code> files — store secrets. Never commit to git. Use <code>dotenv</code> package to load them.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tb">project structure</span></p>
+      <div class="cb">
+        <p>Common pattern:</p>
+        <p><code>src/routes/</code> — route definitions</p>
+        <p><code>src/controllers/</code> — request handlers</p>
+        <p><code>src/services/</code> — business logic</p>
+        <p><code>src/models/</code> — DB models</p>
+        <p><code>src/middleware/</code> — custom middleware</p>
+        <p><code>src/utils/</code> — helpers</p>
+        <p><code>src/config/</code> — DB connection, env config</p>
+        <p>Keep controllers thin — logic in services. Services don't know about req/res.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag tt">debugging &amp; logging</span></p>
+      <div class="cb">
+        <p><code>console.log/error/warn/info</code> — basic. Use structured logging in production.</p>
+        <p><code>winston</code> / <code>pino</code> — production loggers. JSON output, log levels, file transport.</p>
+        <p><code>morgan</code> — HTTP request logger middleware for Express.</p>
+        <p>Node debugger: <code>node --inspect app.js</code> — open <code>chrome://inspect</code> to debug.</p>
+        <p><code>DEBUG=express:*</code> env var — see internal Express debug logs.</p>
+        <p>PM2: process manager. <code>pm2 start app.js</code>, auto-restart on crash, log management, cluster mode.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="st">11 · interview gotchas</p>
+  <div class="g2">
+    <div class="card">
+      <p class="ct"><span class="tag tr">common traps</span></p>
+      <div class="cb">
+        <p>Node is single-threaded — one uncaught exception can crash the entire server. Always handle errors.</p>
+        <p>Callback-based APIs don't throw — errors come as first argument. Forgetting to check <code>err</code> is a silent failure.</p>
+        <p>Memory leaks from: event listeners not removed, closures holding references, global caches without eviction.</p>
+        <p><code>require</code> is cached — modifying <code>module.exports</code> after loading won't affect already-loaded consumers.</p>
+        <p>Circular dependencies in CJS — can result in empty exports. Redesign or use dynamic require.</p>
+        <p>Streaming vs buffering — for large files never use <code>readFile</code>, use streams.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="ct"><span class="tag ta">things to know cold</span></p>
+      <div class="cb">
+        <p>Event loop order: nextTick → microtasks (promises) → timers → I/O → setImmediate → close.</p>
+        <p>Non-blocking I/O is handled by libuv thread pool (default 4 threads). CPU work is NOT offloaded.</p>
+        <p>Express middleware order matters — <code>express.json()</code> must come before routes that need <code>req.body</code>.</p>
+        <p>Async errors in Express don't auto-propagate — must call <code>next(err)</code>.</p>
+        <p>CORS preflight — browser sends OPTIONS request before cross-origin POST. Your server must handle it.</p>
+        <p><code>res.json()</code> automatically sets <code>Content-Type: application/json</code>. <code>res.send()</code> guesses.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

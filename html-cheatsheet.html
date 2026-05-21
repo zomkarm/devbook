@@ -1,0 +1,411 @@
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    /* fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+ 
+    /* border radius */
+    --border-radius-sm:  4px;
+    --border-radius-md:  8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+ 
+    /* backgrounds */
+    --color-background-primary:   #ffffff;
+    --color-background-secondary: #f5f5f4;
+    --color-background-tertiary:  #f0efed;
+    --color-background-info:      #eff6ff;
+    --color-background-success:   #f0fdf4;
+    --color-background-warning:   #fffbeb;
+    --color-background-danger:    #fef2f2;
+ 
+    /* text */
+    --color-text-primary:   #111110;
+    --color-text-secondary: #6b7280;
+    --color-text-tertiary:  #9ca3af;
+    --color-text-info:      #1d4ed8;
+    --color-text-success:   #15803d;
+    --color-text-warning:   #b45309;
+    --color-text-danger:    #b91c1c;
+ 
+    /* borders */
+    --color-border-tertiary: rgba(0, 0, 0, 0.10);
+    --color-border-secondary: rgba(0, 0, 0, 0.20);
+    --color-border-primary:   rgba(0, 0, 0, 0.30);
+    --color-border-info:      #93c5fd;
+    --color-border-success:   #86efac;
+    --color-border-warning:   #fcd34d;
+    --color-border-danger:    #fca5a5;
+  }
+ 
+  /* optional dark mode — remove if you only want light */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary:   #1c1c1b;
+      --color-background-secondary: #242423;
+      --color-background-tertiary:  #2a2a29;
+      --color-background-info:      #1e3a5f;
+      --color-background-success:   #14351f;
+      --color-background-warning:   #3d2e08;
+      --color-background-danger:    #3d1212;
+ 
+      --color-text-primary:   #f5f5f4;
+      --color-text-secondary: #a3a3a3;
+      --color-text-tertiary:  #6b7280;
+      --color-text-info:      #93c5fd;
+      --color-text-success:   #86efac;
+      --color-text-warning:   #fcd34d;
+      --color-text-danger:    #fca5a5;
+ 
+      --color-border-tertiary:  rgba(255,255,255,0.10);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary:   rgba(255,255,255,0.28);
+    }
+  }
+ 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 1.5rem;
+  }
+  h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .cs-wrap { font-family: var(--font-sans); color: var(--color-text-primary); padding: 1rem 0 2rem;  }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 0.75rem; padding-bottom: 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; }
+  .card-title { font-size: 14px; font-weight: 500; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .card-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.65; margin: 0; }
+  .card-body p { margin: 4px 0; }
+  code, .code { font-family: var(--font-mono); font-size: 12px; background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; color: var(--color-text-primary); }
+  .tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: var(--border-radius-md); margin-right: 4px; }
+  .tag-blue { background: #E6F1FB; color: #0C447C; }
+  .tag-teal { background: #E1F5EE; color: #085041; }
+  .tag-amber { background: #FAEEDA; color: #633806; }
+  .tag-red { background: #FCEBEB; color: #791F1F; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .note { font-size: 12px; color: var(--color-text-tertiary); margin-top: 5px; font-style: italic; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .inline-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill { font-family: var(--font-mono); font-size: 11px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; padding: 2px 10px; color: var(--color-text-primary); }
+</style>
+
+<div class="cs-wrap">
+  <h2 class="sr-only">HTML cheat sheet covering structure, semantics, forms, media, accessibility and more</h2>
+
+  <div class="section">
+    <p class="section-title">1 · document anatomy</p>
+    <div class="card">
+      <p class="card-title">Bare minimum HTML file</p>
+      <div class="card-body">
+        <p>Every HTML file should start with a doctype declaration — it tells the browser to use modern standards mode. Without it, browsers fall into "quirks mode" and render things inconsistently.</p>
+        <p style="margin-top:8px"><code>&lt;!DOCTYPE html&gt;</code> then <code>&lt;html lang="en"&gt;</code> wraps everything. Inside, <code>&lt;head&gt;</code> holds metadata (not visible) and <code>&lt;body&gt;</code> holds content (visible).</p>
+        <p style="margin-top:8px"><code>&lt;meta charset="UTF-8"&gt;</code> — always include this first inside head. It makes sure special characters (é, ₹, →) render correctly.</p>
+        <p><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> — makes the page responsive on mobile. Without this, mobile browsers zoom out and show a desktop-sized layout.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">2 · semantic structure</p>
+    <div class="card-body" style="margin-bottom:10px; font-size:13px; color:var(--color-text-secondary)">Semantic tags describe <em>meaning</em>, not appearance. They help search engines, screen readers, and other devs understand your page layout. Use them over generic <code>&lt;div&gt;</code> whenever possible.</div>
+    <div class="grid2">
+      <div class="card">
+        <p class="card-title"><span class="tag tag-blue">layout</span></p>
+        <div class="card-body">
+          <p><code>&lt;header&gt;</code> — top of page or section. Logos, nav, hero.</p>
+          <p><code>&lt;nav&gt;</code> — navigation links. Can be in header or standalone.</p>
+          <p><code>&lt;main&gt;</code> — primary content. Only one per page.</p>
+          <p><code>&lt;aside&gt;</code> — sidebar, related content, ads.</p>
+          <p><code>&lt;footer&gt;</code> — bottom of page. Links, copyright.</p>
+          <p><code>&lt;section&gt;</code> — thematic group of content. Has a heading.</p>
+          <p><code>&lt;article&gt;</code> — self-contained piece (blog post, card). Makes sense on its own.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tag-teal">text-level</span></p>
+        <div class="card-body">
+          <p><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> — headings. Only one <code>h1</code> per page (SEO). Don't skip levels.</p>
+          <p><code>&lt;p&gt;</code> — paragraph. Block element.</p>
+          <p><code>&lt;strong&gt;</code> — important text (bold + semantic). Vs <code>&lt;b&gt;</code> which is just visual.</p>
+          <p><code>&lt;em&gt;</code> — emphasis (italic + semantic). Vs <code>&lt;i&gt;</code> which is just visual.</p>
+          <p><code>&lt;small&gt;</code> — fine print, captions.</p>
+          <p><code>&lt;mark&gt;</code> — highlighted/relevant text.</p>
+          <p><code>&lt;time datetime="2024-01-01"&gt;</code> — machine-readable dates.</p>
+          <p><code>&lt;abbr title="HyperText"&gt;HTML&lt;/abbr&gt;</code> — abbreviations with tooltip.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">3 · block vs inline — the most important mental model</p>
+    <div class="card">
+      <div class="card-body">
+        <p><strong style="color:var(--color-text-primary)">Block elements</strong> — always start on a new line, take full width. Examples: <code>div, p, h1-h6, ul, ol, li, section, article, header, footer, form, table</code></p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Inline elements</strong> — flow within text, only take needed width. Examples: <code>span, a, strong, em, img, input, label, button, code</code></p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Inline-block</strong> — flows like inline but respects width/height. This is a CSS concept but important here — images behave this way by default.</p>
+        <p class="note">⚠️ You cannot put a block element inside an inline element. <code>&lt;a&gt;&lt;div&gt;...&lt;/div&gt;&lt;/a&gt;</code> is invalid HTML (though browsers may still render it).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">4 · links &amp; navigation</p>
+    <div class="card">
+      <div class="card-body">
+        <p><code>&lt;a href="..."&gt;</code> — the anchor tag. The <code>href</code> attribute defines where it goes.</p>
+        <p style="margin-top:8px">Types of <code>href</code> values:</p>
+        <p>· Absolute URL: <code>https://google.com</code></p>
+        <p>· Relative path: <code>./about.html</code> or <code>/contact</code></p>
+        <p>· Same-page anchor: <code>#section-id</code></p>
+        <p>· Email: <code>mailto:hi@example.com</code></p>
+        <p>· Phone: <code>tel:+911234567890</code></p>
+        <p style="margin-top:8px"><code>target="_blank"</code> — opens in new tab. Always pair with <code>rel="noopener noreferrer"</code> for security (prevents the new tab from accessing your page via <code>window.opener</code>).</p>
+        <p><code>download</code> attribute — forces download instead of navigation: <code>&lt;a href="/file.pdf" download&gt;</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">5 · lists</p>
+    <div class="grid2">
+      <div class="card">
+        <p class="card-title"><span class="tag tag-blue">types</span></p>
+        <div class="card-body">
+          <p><code>&lt;ul&gt;</code> — unordered list (bullets). Use when order doesn't matter.</p>
+          <p><code>&lt;ol&gt;</code> — ordered list (numbers). Use for steps, rankings.</p>
+          <p><code>&lt;dl&gt;</code> — description list. Key-value pairs. <code>&lt;dt&gt;</code> is term, <code>&lt;dd&gt;</code> is definition.</p>
+          <p>Lists can be nested — <code>&lt;ul&gt;</code> inside a <code>&lt;li&gt;</code>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tag-teal">ol attributes</span></p>
+        <div class="card-body">
+          <p><code>type="1|a|A|i|I"</code> — numbering style.</p>
+          <p><code>start="5"</code> — start from a specific number.</p>
+          <p><code>reversed</code> — counts down.</p>
+          <p>Individual <code>&lt;li value="3"&gt;</code> overrides position.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">6 · images &amp; media</p>
+    <div class="card">
+      <p class="card-title">Images</p>
+      <div class="card-body">
+        <p><code>alt</code> attribute is mandatory — describes image for screen readers and when image fails to load. Empty <code>alt=""</code> for decorative images (tells screen reader to skip it).</p>
+        <p><code>width</code> and <code>height</code> attributes — set these to prevent layout shift (CLS). Browser reserves space before image loads.</p>
+        <p><code>loading="lazy"</code> — defers loading until image is near viewport. Great for performance below the fold.</p>
+        <p><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> — semantic wrapper for image with caption.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <p class="card-title">Responsive images</p>
+      <div class="card-body">
+        <p><code>srcset</code> — provides multiple image sizes. Browser picks the most appropriate one based on screen density and size.</p>
+        <p><code>&lt;picture&gt;</code> — lets you provide different formats (webp, avif) with <code>&lt;source&gt;</code> and a fallback <code>&lt;img&gt;</code>. Browser picks the first format it supports.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <p class="card-title">Video &amp; Audio</p>
+      <div class="card-body">
+        <p><code>&lt;video controls src="..."&gt;</code> — embeds video. <code>controls</code> shows play/pause UI.</p>
+        <p>Useful attributes: <code>autoplay</code>, <code>muted</code>, <code>loop</code>, <code>poster="thumbnail.jpg"</code></p>
+        <p>Use multiple <code>&lt;source&gt;</code> inside for format fallbacks (mp4, webm).</p>
+        <p><code>&lt;audio&gt;</code> — same pattern, no visual. <code>controls</code> shows audio player.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">7 · tables</p>
+    <div class="card">
+      <div class="card-body">
+        <p>Use tables for <em>tabular data</em> only — not for layout (that's a legacy anti-pattern).</p>
+        <p style="margin-top:8px">Structure: <code>&lt;table&gt;</code> → <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> → <code>&lt;tr&gt;</code> (row) → <code>&lt;th&gt;</code> (header cell) or <code>&lt;td&gt;</code> (data cell).</p>
+        <p style="margin-top:8px"><code>&lt;th scope="col"&gt;</code> or <code>scope="row"</code> — accessibility attribute. Tells screen readers what the header is for.</p>
+        <p><code>colspan</code> and <code>rowspan</code> — merge cells across columns or rows.</p>
+        <p><code>&lt;caption&gt;</code> — table title. Goes right after opening <code>&lt;table&gt;</code> tag. Better than a heading above the table semantically.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">8 · forms — the big one</p>
+    <div class="card">
+      <p class="card-title">Form basics</p>
+      <div class="card-body">
+        <p><code>action</code> — where data is sent. <code>method="GET|POST"</code> — GET appends to URL (good for search), POST sends in body (good for sensitive data, mutations).</p>
+        <p><code>enctype="multipart/form-data"</code> — required when uploading files.</p>
+        <p><code>novalidate</code> — disables browser's built-in validation. Useful when you handle validation in JS yourself.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card">
+        <p class="card-title"><span class="tag tag-purple">input types</span></p>
+        <div class="card-body">
+          <div class="inline-row">
+            <span class="pill">text</span><span class="pill">email</span><span class="pill">password</span><span class="pill">number</span><span class="pill">tel</span><span class="pill">url</span><span class="pill">search</span><span class="pill">date</span><span class="pill">time</span><span class="pill">datetime-local</span><span class="pill">color</span><span class="pill">range</span><span class="pill">file</span><span class="pill">checkbox</span><span class="pill">radio</span><span class="pill">hidden</span><span class="pill">submit</span><span class="pill">reset</span>
+          </div>
+          <p style="margin-top:8px">Type matters — mobile shows correct keyboard (email shows @, tel shows numpad). Browsers also validate format (email checks for @).</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tag-teal">key attributes</span></p>
+        <div class="card-body">
+          <p><code>name</code> — key used when submitting form. Required for data to be sent.</p>
+          <p><code>id</code> — used to link with <code>&lt;label for="id"&gt;</code>.</p>
+          <p><code>required</code> — browser blocks submit if empty.</p>
+          <p><code>placeholder</code> — hint text inside input. Not a replacement for labels.</p>
+          <p><code>disabled</code> — not editable, not submitted.</p>
+          <p><code>readonly</code> — not editable, but still submitted.</p>
+          <p><code>autocomplete="off"</code> — prevents browser from suggesting saved values.</p>
+          <p><code>min, max, step</code> — for number/range/date inputs.</p>
+          <p><code>pattern</code> — regex for validation. E.g. <code>pattern="[0-9]{10}"</code></p>
+          <p><code>maxlength, minlength</code> — character limits.</p>
+          <p><code>multiple</code> — allows multiple values (file, email inputs, select).</p>
+          <p><code>accept=".pdf,.jpg"</code> — file types for file input.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card">
+        <p class="card-title"><span class="tag tag-amber">other form elements</span></p>
+        <div class="card-body">
+          <p><code>&lt;textarea rows="4"&gt;</code> — multiline text. Resizable by default.</p>
+          <p><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code> — dropdown. <code>multiple</code> makes it a list. <code>&lt;optgroup label&gt;</code> groups options.</p>
+          <p><code>&lt;button type="submit|reset|button"&gt;</code> — default type is submit inside a form. Always specify type to avoid accidental submits.</p>
+          <p><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> — groups related inputs. Legend is the group label. Great for radio groups.</p>
+          <p><code>&lt;datalist id="..."&gt;</code> — provides autocomplete suggestions for a text input. Link via <code>&lt;input list="id"&gt;</code>.</p>
+          <p><code>&lt;output&gt;</code> — displays result of a calculation.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tag-red">label — critical</span></p>
+        <div class="card-body">
+          <p>Always label your inputs. Two ways:</p>
+          <p>1. <code>&lt;label for="email"&gt;</code> + <code>&lt;input id="email"&gt;</code> — linked by matching id.</p>
+          <p>2. Wrap input inside label — implicit association, no id needed.</p>
+          <p style="margin-top:8px">Why it matters: clicking the label focuses the input. Screen readers announce the label when input is focused. Skipping labels fails accessibility.</p>
+          <p class="note">placeholder is NOT a label substitute — it disappears when user types.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">9 · head &amp; metadata</p>
+    <div class="card">
+      <div class="card-body">
+        <p><code>&lt;title&gt;</code> — shown in browser tab and search engine results. Very important for SEO.</p>
+        <p><code>&lt;meta name="description"&gt;</code> — shown in search result snippets. 150-160 chars recommended.</p>
+        <p><code>&lt;link rel="stylesheet" href="..."&gt;</code> — links external CSS. Goes in head.</p>
+        <p><code>&lt;link rel="icon" href="favicon.ico"&gt;</code> — page icon in browser tab.</p>
+        <p><code>&lt;link rel="canonical" href="..."&gt;</code> — tells search engines the "main" URL when the same content is accessible from multiple URLs.</p>
+        <p><code>&lt;meta property="og:title"&gt;</code> — Open Graph tags. Control how your page looks when shared on Twitter, LinkedIn, WhatsApp. Key ones: <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, <code>og:url</code>.</p>
+        <p><code>&lt;script&gt;</code> — put at end of <code>&lt;body&gt;</code> or use <code>defer</code>/<code>async</code> in head. Without these, script blocks HTML parsing.</p>
+        <p><code>defer</code> — downloads in parallel, runs after HTML is fully parsed. Use this most of the time.</p>
+        <p><code>async</code> — downloads in parallel, runs immediately when ready. Blocks parsing briefly. Use for independent scripts (analytics).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">10 · accessibility (a11y) essentials</p>
+    <div class="card">
+      <div class="card-body">
+        <p><code>alt</code> on images, <code>label</code> on inputs, <code>lang</code> on html — the bare minimum.</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">ARIA attributes</strong> — used when native HTML isn't enough:</p>
+        <p><code>role="..."</code> — tells assistive tech what an element is. E.g. <code>role="button"</code> on a <code>div</code> acting as a button.</p>
+        <p><code>aria-label="..."</code> — accessible name for elements with no visible text (icon buttons).</p>
+        <p><code>aria-labelledby="id"</code> — points to another element as the label.</p>
+        <p><code>aria-hidden="true"</code> — hides from screen readers (decorative icons).</p>
+        <p><code>aria-expanded, aria-selected, aria-checked</code> — dynamic states for custom widgets.</p>
+        <p style="margin-top:8px"><strong style="color:var(--color-text-primary)">Keyboard nav</strong> — all interactive elements must be focusable and operable via keyboard. Native elements (<code>button, a, input</code>) handle this automatically. Custom elements need <code>tabindex="0"</code> and key handlers.</p>
+        <p><code>tabindex="0"</code> — adds element to natural tab order. <code>tabindex="-1"</code> — focusable by JS only, not by tabbing.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">11 · iframes &amp; embeds</p>
+    <div class="card">
+      <div class="card-body">
+        <p><code>&lt;iframe src="..." title="..."&gt;</code> — embeds another page inside your page. <code>title</code> is required for accessibility.</p>
+        <p><code>sandbox</code> attribute — restricts what the iframe can do. E.g. <code>sandbox="allow-scripts allow-same-origin"</code>. Without sandbox, iframe has full JS access.</p>
+        <p><code>loading="lazy"</code> — defers iframe loading.</p>
+        <p><code>allow="camera; microphone"</code> — permissions for embedded content.</p>
+        <p class="note">Modern alternative: most platforms (YouTube, Maps) give you embed codes. Just use those.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">12 · global attributes — work on any element</p>
+    <div class="card">
+      <div class="card-body">
+        <div class="inline-row" style="margin-bottom:8px">
+          <span class="pill">id</span><span class="pill">class</span><span class="pill">style</span><span class="pill">hidden</span><span class="pill">tabindex</span><span class="pill">contenteditable</span><span class="pill">draggable</span><span class="pill">spellcheck</span><span class="pill">title</span><span class="pill">lang</span><span class="pill">dir</span><span class="pill">data-*</span>
+        </div>
+        <p><code>data-*</code> — custom data attributes. Store extra info on elements. Access in JS via <code>element.dataset.name</code>. Very useful for passing data to JS without hidden inputs.</p>
+        <p><code>contenteditable="true"</code> — makes any element editable in the browser. Basis for rich text editors.</p>
+        <p><code>hidden</code> — hides element (equivalent to <code>display:none</code>). Different from <code>visibility:hidden</code>.</p>
+        <p><code>title</code> — tooltip on hover. On abbr it shows the full form.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">13 · common gotchas &amp; interview traps</p>
+    <div class="grid2">
+      <div class="card">
+        <p class="card-title"><span class="tag tag-red">traps</span></p>
+        <div class="card-body">
+          <p>· <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code> are void elements — no closing tag needed (though <code>/&gt;</code> is fine).</p>
+          <p>· <code>&lt;b&gt;</code> vs <code>&lt;strong&gt;</code> — both bold visually but <code>strong</code> carries importance semantics. Same with <code>&lt;i&gt;</code> vs <code>&lt;em&gt;</code>.</p>
+          <p>· Default button type inside form is <code>submit</code>. A plain <code>&lt;button&gt;</code> will submit the form.</p>
+          <p>· <code>disabled</code> inputs are not included in form submission. <code>readonly</code> inputs are.</p>
+          <p>· IDs must be unique on the page. Class can repeat. IDs are used for labels, anchors, JS targeting.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title"><span class="tag tag-amber">good to know</span></p>
+        <div class="card-body">
+          <p>· HTML is parsed top to bottom. Scripts without <code>defer</code> block parsing at that point.</p>
+          <p>· <code>&lt;noscript&gt;</code> — shown when JS is disabled. Good for fallback messages.</p>
+          <p>· <code>&lt;template&gt;</code> — HTML not rendered but accessible via JS. Used in web components.</p>
+          <p>· <code>&lt;dialog&gt;</code> — native modal element. Has built-in <code>.showModal()</code> and <code>.close()</code> JS methods. Handles focus trap and ESC key natively.</p>
+          <p>· <code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code> — native accordion. No JS needed.</p>
+          <p>· <code>&lt;progress value="70" max="100"&gt;</code> and <code>&lt;meter&gt;</code> — native progress and gauge elements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">14 · html5 apis (brief)</p>
+    <div class="card">
+      <div class="card-body">
+        <p>These are JS APIs that HTML5 introduced. Know they exist even if you don't use them daily:</p>
+        <p><code>localStorage / sessionStorage</code> — key-value storage in browser. Local persists, session clears on tab close.</p>
+        <p><code>Geolocation API</code> — <code>navigator.geolocation.getCurrentPosition()</code></p>
+        <p><code>Drag and Drop API</code> — native drag events (<code>dragstart, dragover, drop</code>). <code>draggable="true"</code> on element.</p>
+        <p><code>Canvas API</code> — <code>&lt;canvas&gt;</code> element + JS 2D drawing. Used for charts, games.</p>
+        <p><code>Web Workers</code> — run JS in background thread. Doesn't block UI.</p>
+        <p><code>History API</code> — <code>pushState, replaceState</code>. How SPAs handle routing without page reload.</p>
+        <p><code>Intersection Observer</code> — detect when element enters viewport. Lazy load, infinite scroll.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
